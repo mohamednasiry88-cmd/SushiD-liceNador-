@@ -1,0 +1,2484 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SushiDéliceNador" />
+  <title>SushiDéliceNador — Menu Digital Officiel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest-deep: #0A3622;
+      --forest-darker: #062416;
+      --gold-royal: #D4AF37;
+      --gold-light: #F3D98B;
+      --gold-dark: #B48E24;
+      --ivory-bg: #FAF6EE;
+      --ivory-card: #FFFDF9;
+      --charcoal: #111827;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--ivory-bg);
+      color: var(--charcoal);
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-luxury {
+      font-family: 'Cinzel', 'Playfair Display', serif;
+    }
+
+    html[dir="rtl"] .font-luxury {
+      font-family: 'Cairo', serif;
+    }
+
+    .bg-luxury-pattern {
+      background-color: #FAF6EE;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(10, 54, 34, 0.06) 0%, transparent 50%);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3D98B 0%, #D4AF37 52%, #B48E24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-btn-gradient {
+      background: linear-gradient(135deg, #E6C55A 0%, #D4AF37 55%, #B48E24 100%);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .dish-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .dish-card:active {
+      transform: scale(0.985);
+    }
+
+    @keyframes modalSlideUp {
+      from { opacity: 0; transform: translateY(100%); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-sheet-up {
+      animation: modalSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-luxury-pattern min-h-screen flex flex-col selection:bg-[#D4AF37] selection:text-[#062416]">
+
+  <!-- Hidden File Input for Manager Photo Upload -->
+  <input type="file" id="dishPhotoFileInput" accept="image/*" class="hidden" onchange="handlePhotoSelected(event)" />
+
+  <!-- ==================== LUXURY HERO & BRAND HEADER ==================== -->
+  <header class="relative bg-gradient-to-b from-[#062416] via-[#0A3622] to-[#082C1B] text-[#FAF6EE] overflow-hidden border-b-2 border-[#D4AF37]/80 shadow-xl">
+    <div class="absolute inset-0 pointer-events-none opacity-20">
+      <svg class="w-full h-full" viewBox="0 0 800 300" fill="none" preserveAspectRatio="xMidYMid slice">
+        <circle cx="400" cy="140" r="190" stroke="#D4AF37" stroke-width="1.2" stroke-dasharray="4 6"/>
+        <circle cx="400" cy="140" r="135" stroke="#F3D98B" stroke-width="0.8"/>
+        <path d="M0 260 Q 200 210 400 260 T 800 260" stroke="#D4AF37" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Top Utility Bar -->
+    <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-4 pt-3.5 pb-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5">
+        <!-- QR Showcase / Order Mode Toggle -->
+        <button id="vitrineToggleBtn" type="button" onclick="toggleVitrineMode()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 backdrop-blur-md border border-[#D4AF37]/45 text-xs font-semibold text-[#F3D98B] transition active:scale-95">
+          <span id="vitrineIcon">🛍️</span>
+          <span id="vitrineLabel" data-fr="Mode Commande" data-ar="وضع الطلب">Mode Commande</span>
+        </button>
+
+        <!-- Active Admin Quick Access Pill (Shown when logged in) -->
+        <button id="headerAdminOpenBtn" type="button" onclick="openAdminDashboard()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#D4AF37] text-[#062416] text-xs font-extrabold shadow transition active:scale-95">
+          <span>⚙️</span>
+          <span data-fr="Dashboard" data-ar="لوحة التحكم">Dashboard</span>
+        </button>
+      </div>
+
+      <!-- Live Delivery Info Pill -->
+      <div class="hidden md:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#062416]/85 border border-[#D4AF37]/35 text-[11px] text-[#FAF6EE]/90">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span data-fr="Nador : 10 DH • Environs : 30 DH • Emporter : 0 DH" data-ar="الناظور: 10 درهم • الضواحي: 30 درهم • استلام: 0 درهم">
+          Nador : 10 DH • Environs : 30 DH • Emporter : 0 DH
+        </span>
+      </div>
+
+      <!-- Language Switcher (FR / AR) -->
+      <div class="flex items-center bg-[#062416]/95 p-0.5 rounded-full border border-[#D4AF37]/55 shadow-inner">
+        <button id="langFrBtn" type="button" onclick="setLanguage('fr')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-[#D4AF37] text-[#062416]">
+          FR
+        </button>
+        <button id="langArBtn" type="button" onclick="setLanguage('ar')" class="px-2.5 py-1 rounded-full text-xs font-extrabold transition text-[#FAF6EE]/80 hover:text-white">
+          العربية
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Mode Active Banner -->
+    <div id="adminActiveBanner" class="hidden relative z-10 max-w-6xl mx-auto px-3 sm:px-4 pt-1">
+      <div class="bg-[#D4AF37] text-[#062416] rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-lg">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold">
+          <span>👑</span>
+          <span data-fr="MODE ADMIN ACTIF : Modifiez les photos, prix et descriptions depuis le Dashboard ou directement sur chaque plat." data-ar="وضع المدير مفعّل : يمكنك تعديل الصور والأثمنة والوصف من لوحة التحكم أو مباشرة على كل طبق.">
+            MODE ADMIN ACTIF : Modifiez les photos, prix et descriptions depuis le Dashboard ou directement sur chaque plat.
+          </span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="openAdminDashboard()" class="px-3 py-1 rounded-xl bg-[#0A3622] text-[#F3D98B] text-xs font-extrabold">
+            <span data-fr="Ouvrir Dashboard" data-ar="فتح لوحة التحكم">Ouvrir Dashboard</span>
+          </button>
+          <button type="button" onclick="logoutAdmin()" class="px-3 py-1 rounded-xl bg-rose-700 text-white text-xs font-extrabold">
+            <span data-fr="Déconnexion" data-ar="خروج">Déconnexion</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand Emblem & Title -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 pt-3 pb-6 text-center">
+      <div class="mx-auto mb-2.5 w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0F4A2F] to-[#062416] border border-[#D4AF37] shadow-[0_0_25px_rgba(212,175,55,0.35)] flex items-center justify-center">
+        <svg class="w-8 h-8 text-[#D4AF37]" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M13 27C16 21 21 18 24 18C27 18 32 21 35 27" stroke="#F3D98B" stroke-width="2" stroke-linecap="round"/>
+          <path d="M15 31H33" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M11 16L37 12" stroke="#F3D98B" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M11 19L37 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h1 class="font-luxury text-2xl sm:text-4xl font-extrabold tracking-[0.13em] uppercase gold-gradient-text">
+        SUSHIDÉLICENADOR
+      </h1>
+      <p class="mt-1 text-xs sm:text-sm tracking-widest uppercase text-[#FAF6EE]/85 font-medium" data-fr="Menu Digital Officiel • Nador, Maroc" data-ar="القائمة الرقمية الرسمية • الناظور، المغرب">
+        Menu Digital Officiel • Nador, Maroc
+      </p>
+
+      <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-[11px] sm:text-xs">
+        <span class="px-3 py-1 rounded-full bg-white/10 border border-[#D4AF37]/35 text-[#F3D98B] flex items-center gap-1.5">
+          <span>🍣</span>
+          <span data-fr="18 Catégories • Préparé à la minute" data-ar="18 صنفاً • يُحضّر طازجاً عند الطلب">18 Catégories • Préparé à la minute</span>
+        </span>
+        <span class="px-3 py-1 rounded-full bg-white/10 border border-[#D4AF37]/35 text-[#FAF6EE] flex items-center gap-1.5">
+          <span>🛵</span>
+          <span data-fr="Nador 10 DH • Environs 30 DH" data-ar="الناظور 10 درهم • الضواحي 30 درهم">Nador 10 DH • Environs 30 DH</span>
+        </span>
+        <a href="https://wa.me/212671361182" target="_blank" rel="noopener" class="px-3 py-1 rounded-full bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-400/50 text-emerald-200 flex items-center gap-1.5 transition">
+          <span>💬</span>
+          <span dir="ltr">+212 671 36 11 82</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STICKY SEARCH, FILTERS & CATEGORY TABS ==================== -->
+  <div class="sticky top-0 z-30 bg-[#FAF6EE]/95 backdrop-blur-lg border-b border-[#D4AF37]/40 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 pt-2.5 pb-2 space-y-2">
+      <div class="flex flex-col sm:flex-row gap-2">
+        <div class="relative flex-1">
+          <span class="absolute inset-y-0 start-3 flex items-center text-[#0A3622]/60 pointer-events-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+          </span>
+          <input
+            id="searchInput"
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="Rechercher un plat, saumon, tempura, box, wok..."
+            data-placeholder-fr="Rechercher un plat, saumon, tempura, box, wok..."
+            data-placeholder-ar="ابحث عن طبق، سلمون، تمبورا، بوكس، ووك..."
+            class="w-full ps-9 pe-8 py-2 rounded-xl bg-white border border-[#D4AF37]/50 text-sm text-[#111827] placeholder-[#111827]/45 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+          />
+          <button id="clearSearchBtn" type="button" onclick="clearSearch()" class="hidden absolute inset-y-0 end-2.5 items-center text-gray-400 hover:text-gray-700 text-sm font-bold">
+            ✕
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" onclick="setTagFilter('all')" data-tag="all" class="tag-filter-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition bg-[#0A3622] text-[#F3D98B] border border-[#0A3622]">
+            <span data-fr="Tous" data-ar="الكل">Tous</span>
+          </button>
+          <button type="button" onclick="setTagFilter('bestseller')" data-tag="bestseller" class="tag-filter-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-white text-[#111827] border border-[#D4AF37]/45 hover:border-[#D4AF37]">
+            <span data-fr="Best-Seller ⭐" data-ar="الأكثر طلباً ⭐">Best-Seller ⭐</span>
+          </button>
+          <button type="button" onclick="setTagFilter('crunchy')" data-tag="crunchy" class="tag-filter-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-white text-[#111827] border border-[#D4AF37]/45 hover:border-[#D4AF37]">
+            <span data-fr="Croustillant 🔥" data-ar="مقرمش 🔥">Croustillant 🔥</span>
+          </button>
+          <button type="button" onclick="setTagFilter('cooked')" data-tag="cooked" class="tag-filter-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-white text-[#111827] border border-[#D4AF37]/45 hover:border-[#D4AF37]">
+            <span data-fr="Sans Poisson Cru" data-ar="بدون سمك نيء">Sans Poisson Cru</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="categoryNav" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" aria-label="Catégories du menu"></nav>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN MENU SECTIONS ==================== -->
+  <main id="menuContainer" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 pt-5 pb-32 space-y-9"></main>
+
+  <!-- ==================== LUXURY FOOTER ==================== -->
+  <footer class="bg-[#062416] text-[#FAF6EE] border-t-2 border-[#D4AF37]/65 pt-8 pb-28 px-4">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-start">
+      <div>
+        <h3 class="font-luxury text-lg font-bold gold-gradient-text tracking-wider">SUSHIDÉLICENADOR</h3>
+        <p class="mt-2 text-xs text-[#FAF6EE]/75 leading-relaxed" data-fr="L'art de la gastronomie japonaise & thaïlandaise à Nador. Poissons frais sélectionnés chaque jour et créations préparées à la commande." data-ar="فن الطبخ الياباني والتايلاندي الفاخر بالناظور. أسماك طازجة مختارة يومياً ووصفات تُحضّر عند الطلب.">
+          L'art de la gastronomie japonaise & thaïlandaise à Nador. Poissons frais sélectionnés chaque jour et créations préparées à la commande.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]" data-fr="Livraison & Retrait — Nador" data-ar="التوصيل والاستلام — الناظور">Livraison & Retrait — Nador</h4>
+        <ul class="mt-2 space-y-1 text-xs text-[#FAF6EE]/85">
+          <li data-fr="🛍️ Emporter (Sur place) : 0 DH" data-ar="🛍️ استلام من المحل : 0 درهم">🛍️ Emporter (Sur place) : 0 DH</li>
+          <li data-fr="🛵 Livraison Nador Ville : 10 DH" data-ar="🛵 توصيل داخل مدينة الناظور : 10 درهم">🛵 Livraison Nador Ville : 10 DH</li>
+          <li data-fr="🚗 Environs de Nador : 30 DH" data-ar="🚗 ضواحي الناظور : 30 درهم">🚗 Environs de Nador : 30 DH</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col items-center sm:items-start">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-[#D4AF37]" data-fr="Commandes & Infos WhatsApp" data-ar="الطلبات والاستفسار عبر واتساب">Commandes & Infos WhatsApp</h4>
+        <p class="mt-2 text-xs text-[#FAF6EE]/80" dir="ltr">+212 671 36 11 82</p>
+        <button type="button" onclick="contactDirectWhatsApp()" class="mt-3 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg transition active:scale-95">
+          <span>💬</span>
+          <span data-fr="Contacter sur WhatsApp" data-ar="تواصل معنا عبر واتساب">Contacter sur WhatsApp</span>
+        </button>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#FAF6EE]/55">
+      <span>© 2026 SushiDéliceNador • Nador, Maroc — Menu Digital Interactif</span>
+      <button
+        id="footerAtTrigger"
+        type="button"
+        onclick="handleFooterAtClick()"
+        title="Administration SushiDéliceNador"
+        aria-label="Accès Administration"
+        class="w-9 h-9 rounded-full border border-[#D4AF37]/40 hover:border-[#D4AF37] bg-white/5 hover:bg-[#D4AF37]/20 text-[#D4AF37] font-extrabold text-sm flex items-center justify-center transition active:scale-90 cursor-pointer">
+        @
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING SMART CART BAR ==================== -->
+  <div id="floatingCartBar" class="fixed bottom-4 inset-x-0 z-40 px-3 sm:px-4 transition-all duration-300">
+    <div class="max-w-6xl mx-auto">
+      <button type="button" onclick="openCartDrawer()" class="w-full bg-[#0A3622] hover:bg-[#082B1B] text-[#FAF6EE] border-2 border-[#D4AF37] rounded-2xl px-4 py-3.5 shadow-[0_12px_35px_rgba(6,36,22,0.5)] flex items-center justify-between gap-3 transition active:scale-[0.99]">
+        <div class="flex items-center gap-3">
+          <div class="relative w-10 h-10 rounded-xl gold-btn-gradient text-[#062416] flex items-center justify-center font-extrabold text-base shadow">
+            🛍️
+            <span id="cartBadgeCount" class="absolute -top-1.5 -end-1.5 min-w-[20px] h-5 px-1 rounded-full bg-[#111827] text-[#F3D98B] border border-[#D4AF37] text-[11px] font-extrabold flex items-center justify-center">
+              0
+            </span>
+          </div>
+          <div class="text-start">
+            <div class="text-xs sm:text-sm font-bold text-[#F3D98B]" data-fr="Mon Panier" data-ar="سلتي">Mon Panier</div>
+            <div id="cartBarSubtitle" class="text-[11px] text-[#FAF6EE]/80" data-fr="Sélectionnez vos plats dans le menu" data-ar="اختر أطباقك من القائمة">
+              Sélectionnez vos plats dans le menu
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div class="text-end">
+            <span id="cartBarTotal" class="text-base sm:text-lg font-extrabold text-white">0 DH</span>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl gold-btn-gradient text-[#062416] text-xs font-extrabold uppercase tracking-wide">
+            <span data-fr="Commander" data-ar="اطلب">Commander</span>
+          </span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN LOGIN MODAL (GMAIL + MOT DE PASSE) ==================== -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4" onclick="closeAdminLoginOnBackdrop(event)">
+    <div class="bg-[#FFFDF9] w-full max-w-sm rounded-3xl border-2 border-[#D4AF37] overflow-hidden shadow-2xl">
+      <div class="bg-gradient-to-r from-[#062416] to-[#0A3622] px-5 py-4 text-center border-b border-[#D4AF37]/50">
+        <div class="w-12 h-12 mx-auto mb-2 rounded-2xl bg-[#0F4A2F] text-[#D4AF37] flex items-center justify-center text-xl font-extrabold border border-[#D4AF37] shadow">
+          @
+        </div>
+        <h3 class="font-luxury text-lg font-extrabold text-[#F3D98B]" data-fr="Espace Administration" data-ar="فضاء الإدارة">
+          Espace Administration
+        </h3>
+        <p class="text-[11px] text-[#FAF6EE]/75 mt-0.5" data-fr="SushiDéliceNador • Gestion du Menu" data-ar="سوشي ديليس الناظور • إدارة القائمة">
+          SushiDéliceNador • Gestion du Menu
+        </p>
+      </div>
+
+      <form onsubmit="submitAdminLogin(event)" class="p-5 space-y-3.5">
+        <div>
+          <label class="block text-xs font-extrabold text-[#0A3622] mb-1" data-fr="Gmail / Identifiant" data-ar="البريد الإلكتروني / المعرّف">
+            Gmail / Identifiant
+          </label>
+          <input
+            id="adminEmailInput"
+            type="text"
+            autocomplete="username"
+            placeholder="sushidéliceNador"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/60 text-sm font-semibold text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-[#0A3622] mb-1" data-fr="Mot de passe" data-ar="كلمة السر">
+            Mot de passe
+          </label>
+          <div class="relative">
+            <input
+              id="adminPasswordInput"
+              type="password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              class="w-full pe-10 px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/60 text-sm font-semibold text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+            />
+            <button
+              type="button"
+              onclick="toggleAdminPwdVisibility()"
+              class="absolute inset-y-0 end-2.5 flex items-center text-xs font-bold text-[#0A3622]/70 hover:text-[#0A3622]">
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <div id="adminLoginError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-center" data-fr="Identifiant ou mot de passe incorrect." data-ar="البريد الإلكتروني أو كلمة السر غير صحيحة.">
+          Identifiant ou mot de passe incorrect.
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button
+            type="button"
+            onclick="closeAdminLoginModal()"
+            class="flex-1 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold"
+            data-fr="Annuler"
+            data-ar="إلغاء">
+            Annuler
+          </button>
+          <button
+            type="submit"
+            class="flex-1 py-2.5 rounded-xl gold-btn-gradient text-[#062416] text-xs font-extrabold shadow-md active:scale-95 transition"
+            data-fr="Connexion"
+            data-ar="تسجيل الدخول">
+            Connexion
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== FULL ADMIN DASHBOARD DRAWER / MODAL ==================== -->
+  <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-xs p-0 sm:p-4" onclick="closeAdminDashboardOnBackdrop(event)">
+    <div class="bg-[#FFFDF9] w-full max-w-4xl rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-[#D4AF37] shadow-2xl flex flex-col max-h-[94vh] animate-sheet-up">
+      <div class="bg-gradient-to-r from-[#062416] to-[#0A3622] px-5 py-4 text-[#FAF6EE] flex flex-wrap items-center justify-between gap-2 border-b border-[#D4AF37]/50 rounded-t-3xl shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl gold-btn-gradient text-[#062416] font-extrabold flex items-center justify-center text-base shadow">⚙️</span>
+          <div>
+            <h3 class="font-luxury text-base sm:text-lg font-extrabold text-[#F3D98B]" data-fr="Dashboard — SushiDéliceNador" data-ar="لوحة التحكم — سوشي ديليس الناظور">
+              Dashboard — SushiDéliceNador
+            </h3>
+            <p class="text-[11px] text-[#FAF6EE]/75" data-fr="Gérez les photos, les prix (DH), les descriptions et la disponibilité" data-ar="تعديل الصور، الأثمنة (درهم)، الوصف وتوفر الأطباق">
+              Gérez les photos, les prix (DH), les descriptions et la disponibilité
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openAddDishSection()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow">
+            + <span data-fr="Nouveau Plat" data-ar="طبق جديد">Nouveau Plat</span>
+          </button>
+          <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow">
+            <span data-fr="Déconnexion" data-ar="خروج">Déconnexion</span>
+          </button>
+          <button type="button" onclick="closeAdminDashboard()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-[#FAF6EE] flex items-center justify-center text-sm font-bold">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 bg-[#FAF6EE] border-b border-[#D4AF37]/35 space-y-2.5 shrink-0">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            id="adminDashSearchInput"
+            type="text"
+            oninput="renderAdminDashboardList()"
+            placeholder="Rechercher un plat à modifier..."
+            data-placeholder-fr="Rechercher un plat à modifier..."
+            data-placeholder-ar="ابحث عن طبق لتعديله..."
+            class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-[#D4AF37]/50 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+          />
+          <select
+            id="adminDashCategorySelect"
+            onchange="renderAdminDashboardList()"
+            class="px-3 py-2 rounded-xl bg-white border border-[#D4AF37]/50 text-xs font-bold text-[#0A3622] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]">
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <span id="adminStatsSummary" class="font-bold text-[#0A3622]"></span>
+          <button type="button" onclick="resetAllAdminOverrides()" class="text-rose-700 hover:underline font-bold" data-fr="Réinitialiser les modifications par défaut" data-ar="استعادة الإعدادات الأصلية">
+            Réinitialiser les modifications par défaut
+          </button>
+        </div>
+
+        <div id="adminAddDishForm" class="hidden bg-white p-3.5 rounded-2xl border-2 border-[#D4AF37] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold text-[#0A3622]" data-fr="Ajouter un nouveau plat au menu" data-ar="إضافة طبق جديد إلى القائمة">
+              Ajouter un nouveau plat au menu
+            </h4>
+            <button type="button" onclick="closeAddDishSection()" class="text-xs font-bold text-gray-500">✕</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <select id="newDishCatSelect" class="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/50 text-xs font-bold text-[#0A3622]"></select>
+            <input id="newDishNameFr" type="text" placeholder="Nom du plat (FR)" class="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/50 text-xs" />
+            <input id="newDishNameAr" type="text" placeholder="اسم الطبق (AR)" class="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/50 text-xs" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="newDishPrice" type="number" min="1" placeholder="Prix (DH)" class="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/50 text-xs font-bold" />
+            <input id="newDishPieces" type="text" placeholder="Portion / Pièces (ex: 6 pcs)" class="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/50 text-xs" />
+            <input id="newDishDescFr" type="text" placeholder="Ingrédients / Description (FR)" class="px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#D4AF37]/50 text-xs" />
+          </div>
+          <div class="flex justify-end">
+            <button type="button" onclick="createNewDish()" class="px-4 py-2 rounded-xl gold-btn-gradient text-[#062416] text-xs font-extrabold shadow" data-fr="Enregistrer le plat" data-ar="حفظ الطبق">
+              Enregistrer le plat
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminDashboardList" class="p-4 overflow-y-auto space-y-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== DISH DETAIL & CUSTOMIZATION MODAL ==================== -->
+  <div id="dishModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-xs p-0 sm:p-4" onclick="closeDishModalOnBackdrop(event)">
+    <div class="bg-[#FFFDF9] w-full max-w-lg rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-[#D4AF37] shadow-2xl overflow-hidden animate-sheet-up">
+      <div id="modalImageContainer" class="relative h-48 sm:h-56 w-full bg-[#062416] overflow-hidden border-b border-[#D4AF37]/40"></div>
+
+      <div class="p-5 space-y-4 max-h-[68vh] overflow-y-auto">
+        <div>
+          <div id="modalDishBadges" class="flex flex-wrap gap-1.5 mb-1.5"></div>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 id="modalDishName" class="font-luxury text-lg sm:text-xl font-extrabold text-[#0A3622]"></h3>
+              <p id="modalDishCategory" class="text-xs text-[#B48E24] font-bold mt-0.5"></p>
+            </div>
+            <div id="modalUnitPrice" class="text-xl font-extrabold text-[#0A3622] shrink-0"></div>
+          </div>
+        </div>
+
+        <div class="bg-[#FAF6EE] p-3.5 rounded-2xl border border-[#D4AF37]/35">
+          <div class="flex items-center justify-between text-xs font-bold text-[#0A3622] mb-1">
+            <span data-fr="Ingrédients & Composition" data-ar="المكونات والتفاصيل">Ingrédients & Composition</span>
+            <span id="modalDishPieces" class="px-2.5 py-0.5 rounded-full bg-[#0A3622] text-[#F3D98B]"></span>
+          </div>
+          <p id="modalDishDesc" class="text-sm text-[#111827]/85 leading-relaxed"></p>
+        </div>
+
+        <!-- Quick Admin Bar inside Dish Modal -->
+        <div id="modalPhotoAdminBar" class="hidden bg-[#0A3622]/10 p-3 rounded-2xl border border-[#D4AF37]/60 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-[#0A3622]" data-fr="Administration rapide du plat :" data-ar="تعديل سريع للطبق :">Administration rapide du plat :</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="triggerPhotoUpload(selectedDish.id)" class="px-3 py-1.5 rounded-xl bg-[#0A3622] text-[#F3D98B] text-xs font-extrabold">
+                📸 <span data-fr="Photo" data-ar="صورة">Photo</span>
+              </button>
+              <button id="removeCustomPhotoBtn" type="button" onclick="removeCustomDishPhoto(selectedDish.id)" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">
+                ✕
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <input id="modalAdminPriceInput" type="number" min="0" class="px-2.5 py-1.5 rounded-xl bg-white border border-[#D4AF37] text-xs font-extrabold text-[#0A3622]" />
+            <input id="modalAdminDescInput" type="text" class="col-span-2 px-2.5 py-1.5 rounded-xl bg-white border border-[#D4AF37] text-xs" />
+          </div>
+          <button type="button" onclick="saveModalQuickAdminEdit()" class="w-full py-2 rounded-xl gold-btn-gradient text-[#062416] text-xs font-extrabold shadow">
+            ✓ <span data-fr="Enregistrer prix & description" data-ar="حفظ الثمن والوصف">Enregistrer prix & description</span>
+          </button>
+        </div>
+
+        <div id="modalCustomNoteSection">
+          <label class="block text-xs font-bold text-[#0A3622] mb-1.5" data-fr="Préférence / Note spéciale (optionnel)" data-ar="ملاحظة أو تفضيل خاص (اختياري)">
+            Préférence / Note spéciale (optionnel)
+          </label>
+          <div class="flex flex-wrap gap-1.5 mb-2">
+            <button type="button" onclick="appendDishNote('Sauce sucrée')" class="px-2.5 py-1 rounded-lg bg-[#FAF6EE] hover:bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[11px] font-semibold text-[#0A3622]">+ Sauce sucrée</button>
+            <button type="button" onclick="appendDishNote('Sauce salée')" class="px-2.5 py-1 rounded-lg bg-[#FAF6EE] hover:bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[11px] font-semibold text-[#0A3622]">+ Sauce salée</button>
+            <button type="button" onclick="appendDishNote('Sauce piquante')" class="px-2.5 py-1 rounded-lg bg-[#FAF6EE] hover:bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[11px] font-semibold text-[#0A3622]">+ Sauce piquante</button>
+            <button type="button" onclick="appendDishNote('Sans oignons')" class="px-2.5 py-1 rounded-lg bg-[#FAF6EE] hover:bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[11px] font-semibold text-[#0A3622]">Sans oignons</button>
+          </div>
+          <input
+            id="modalDishNote"
+            type="text"
+            placeholder="Ex: Bien grillé, sans wasabi, sauce à part..."
+            data-placeholder-fr="Ex: Bien grillé, sans wasabi, sauce à part..."
+            data-placeholder-ar="مثال: بدون واسابي، صلصة جانبية..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4AF37]/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+          />
+        </div>
+
+        <div id="modalOrderFooter" class="pt-1 flex items-center justify-between gap-3">
+          <div class="flex items-center bg-[#FAF6EE] border border-[#D4AF37]/60 rounded-xl p-1">
+            <button type="button" onclick="changeModalQty(-1)" class="w-9 h-9 rounded-lg bg-white text-[#0A3622] font-extrabold text-lg shadow-xs active:scale-95">−</button>
+            <span id="modalDishQty" class="w-10 text-center font-extrabold text-base text-[#111827]">1</span>
+            <button type="button" onclick="changeModalQty(1)" class="w-9 h-9 rounded-lg bg-[#0A3622] text-[#F3D98B] font-extrabold text-lg shadow-xs active:scale-95">+</button>
+          </div>
+
+          <button id="modalAddBtn" type="button" onclick="confirmAddDishFromModal()" class="flex-1 py-3.5 px-4 rounded-xl gold-btn-gradient text-[#062416] font-extrabold text-sm shadow-lg flex items-center justify-between active:scale-[0.98] transition">
+            <span data-fr="Ajouter au panier" data-ar="أضف إلى السلة">Ajouter au panier</span>
+            <span id="modalTotalBtnPrice" class="font-extrabold">0 DH</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CART & WHATSAPP ORDER DRAWER ==================== -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-xs p-0 sm:p-4" onclick="closeCartOnBackdrop(event)">
+    <div class="bg-[#FFFDF9] w-full max-w-xl rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-[#D4AF37] shadow-2xl flex flex-col max-h-[93vh] animate-sheet-up">
+      <div class="bg-gradient-to-r from-[#062416] to-[#0A3622] px-5 py-4 text-[#FAF6EE] flex items-center justify-between border-b border-[#D4AF37]/40 rounded-t-3xl shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">🧾</span>
+          <div>
+            <h3 class="font-luxury text-base sm:text-lg font-bold text-[#F3D98B]" data-fr="Votre Commande" data-ar="تفاصيل طلبك">Votre Commande</h3>
+            <p class="text-[11px] text-[#FAF6EE]/75" data-fr="SushiDéliceNador • WhatsApp +212 671 36 11 82" data-ar="سوشي ديليس الناظور • واتساب 212671361182+">SushiDéliceNador • WhatsApp +212 671 36 11 82</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="clearCart()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-rose-500/30 text-[11px] text-[#FAF6EE]/85 font-semibold" data-fr="Vider" data-ar="إفراغ">
+            Vider
+          </button>
+          <button type="button" onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-[#FAF6EE] flex items-center justify-center text-sm font-bold">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+        <div id="cartItemsList" class="space-y-2.5"></div>
+
+        <!-- Sauces & Baguettes -->
+        <div class="bg-[#FAF6EE] p-3.5 rounded-2xl border border-[#D4AF37]/40 space-y-3">
+          <div class="text-xs font-extrabold text-[#0A3622] flex items-center justify-between">
+            <span data-fr="🥢 Accompagnements Offerts" data-ar="🥢 المرافقات المجانية">🥢 Accompagnements Offerts</span>
+            <span class="text-[11px] font-semibold text-[#B48E24]" data-fr="Inclus" data-ar="مشمول">Inclus</span>
+          </div>
+
+          <div>
+            <span class="block text-[11px] font-semibold text-[#111827]/75 mb-1.5" data-fr="Sauce Soja :" data-ar="صلصة الصويا :">Sauce Soja :</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" onclick="setSoySauce('Sucrée')" data-sauce="Sucrée" class="sauce-btn py-1.5 px-2 rounded-xl text-xs font-bold border transition bg-[#0A3622] text-[#F3D98B] border-[#0A3622]">
+                <span data-fr="Sucrée" data-ar="حلوة">Sucrée</span>
+              </button>
+              <button type="button" onclick="setSoySauce('Salée')" data-sauce="Salée" class="sauce-btn py-1.5 px-2 rounded-xl text-xs font-semibold border transition bg-white text-[#111827] border-[#D4AF37]/40">
+                <span data-fr="Salée" data-ar="مالحة">Salée</span>
+              </button>
+              <button type="button" onclick="setSoySauce('Mixte (Sucrée & Salée)')" data-sauce="Mixte (Sucrée & Salée)" class="sauce-btn py-1.5 px-2 rounded-xl text-xs font-semibold border transition bg-white text-[#111827] border-[#D4AF37]/40">
+                <span data-fr="Mixte" data-ar="مختلطة">Mixte</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-3">
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111827] cursor-pointer">
+                <input id="optWasabi" type="checkbox" checked class="accent-[#0A3622] w-4 h-4 rounded" />
+                <span data-fr="Wasabi" data-ar="واسابي">Wasabi</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111827] cursor-pointer">
+                <input id="optGinger" type="checkbox" checked class="accent-[#0A3622] w-4 h-4 rounded" />
+                <span data-fr="Gingembre" data-ar="زنجبيل">Gingembre</span>
+              </label>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-[#111827]" data-fr="Baguettes :" data-ar="عيدان الأكل :">Baguettes :</span>
+              <div class="flex items-center bg-white border border-[#D4AF37]/50 rounded-lg">
+                <button type="button" onclick="changeChopsticks(-1)" class="w-7 h-7 text-xs font-bold text-[#0A3622]">−</button>
+                <span id="chopsticksCount" class="w-6 text-center text-xs font-extrabold">2</span>
+                <button type="button" onclick="changeChopsticks(1)" class="w-7 h-7 text-xs font-bold text-[#0A3622]">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode de réception & Livraison Nador -->
+        <div class="bg-[#FAF6EE] p-3.5 rounded-2xl border border-[#D4AF37]/40 space-y-3">
+          <div class="text-xs font-extrabold text-[#0A3622]" data-fr="🛵 Mode de réception" data-ar="🛵 طريقة الاستلام">
+            🛵 Mode de réception
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="modeEmporterBtn" onclick="setOrderMode('emporter')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold border-2 transition flex items-center justify-center gap-1.5 bg-[#0A3622] text-[#F3D98B] border-[#0A3622]">
+              <span>🛍️</span>
+              <span data-fr="Emporter (0 DH)" data-ar="استلام (0 درهم)">Emporter (0 DH)</span>
+            </button>
+            <button type="button" id="modeLivraisonBtn" onclick="setOrderMode('livraison')" class="py-2.5 px-3 rounded-xl text-xs font-bold border-2 transition flex items-center justify-center gap-1.5 bg-white text-[#111827] border-[#D4AF37]/40">
+              <span>🛵</span>
+              <span data-fr="Livraison Nador" data-ar="توصيل الناظور">Livraison Nador</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input
+              id="customerName"
+              type="text"
+              placeholder="Votre nom"
+              data-placeholder-fr="Votre nom"
+              data-placeholder-ar="الاسم الكامل"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-[#D4AF37]/45 text-xs focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+            />
+            <input
+              id="customerPhone"
+              type="tel"
+              placeholder="Téléphone (06...)"
+              data-placeholder-fr="Téléphone (06...)"
+              data-placeholder-ar="رقم الهاتف (06...)"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-[#D4AF37]/45 text-xs focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+            />
+          </div>
+
+          <div id="deliveryFields" class="hidden space-y-2.5 pt-1">
+            <div>
+              <label class="block text-[11px] font-bold text-[#0A3622] mb-1.5" data-fr="Choisissez votre zone de livraison :" data-ar="اختر منطقة التوصيل :">
+                Choisissez votre zone de livraison :
+              </label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="zoneNadorBtn" onclick="setDeliveryZone('nador')" class="p-2.5 rounded-xl border-2 text-start transition bg-[#0A3622]/10 border-[#0A3622]">
+                  <div class="text-xs font-extrabold text-[#0A3622]" data-fr="Nador Ville" data-ar="داخل الناظور">Nador Ville</div>
+                  <div class="text-[11px] font-extrabold text-emerald-700 mt-0.5" data-fr="+10 DH" data-ar="+10 درهم">+10 DH</div>
+                </button>
+                <button type="button" id="zoneEnvironsBtn" onclick="setDeliveryZone('environs')" class="p-2.5 rounded-xl border-2 text-start transition bg-white border-[#D4AF37]/40">
+                  <div class="text-xs font-extrabold text-[#111827]" data-fr="Environs de Nador" data-ar="ضواحي الناظور">Environs de Nador</div>
+                  <div class="text-[11px] font-extrabold text-[#B48E24] mt-0.5" data-fr="+30 DH (Selouane, Beni Ansar...)" data-ar="+30 درهم (سلوان، بني أنصار...)">+30 DH (Selouane, Beni Ansar...)</div>
+                </button>
+              </div>
+            </div>
+
+            <input
+              id="deliveryAddress"
+              type="text"
+              placeholder="Quartier, Rue, N° Immeuble ou Repère..."
+              data-placeholder-fr="Quartier, Rue, N° Immeuble ou Repère..."
+              data-placeholder-ar="الحي، الشارع، رقم العمارة أو معلمة قريبة..."
+              class="w-full px-3 py-2.5 rounded-xl bg-white border border-[#D4AF37]/60 text-xs focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-[#FAF6EE] border-t border-[#D4AF37]/40 space-y-3 shrink-0">
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between text-[#111827]/75">
+            <span data-fr="Sous-total plats" data-ar="مجموع الأطباق">Sous-total plats</span>
+            <span id="drawerSubtotal" class="font-bold">0 DH</span>
+          </div>
+          <div id="drawerDeliveryRow" class="hidden flex justify-between text-[#111827]/75">
+            <span data-fr="Frais de livraison" data-ar="رسوم التوصيل">Frais de livraison</span>
+            <span id="drawerDeliveryFee" class="font-bold">10 DH</span>
+          </div>
+          <div class="flex justify-between items-center pt-1.5 border-t border-[#D4AF37]/30 text-base font-extrabold text-[#0A3622]">
+            <span data-fr="TOTAL À PAYER" data-ar="المجموع الكلي">TOTAL À PAYER</span>
+            <span id="drawerGrandTotal" class="text-lg text-[#0A3622]">0 DH</span>
+          </div>
+        </div>
+
+        <button type="button" onclick="sendOrderViaWhatsApp()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2.5 active:scale-[0.99] transition">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span data-fr="Commander sur WhatsApp" data-ar="اطلب الآن عبر واتساب">Commander sur WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-full bg-[#062416] text-[#F3D98B] border border-[#D4AF37] shadow-xl text-xs font-bold">
+    <span>✓</span>
+    <span id="toastText">Ajouté au panier</span>
+  </div>
+
+  <script>
+    // ==================== RESTAURANT & ADMIN CONFIGURATION ====================
+    const RESTAURANT_WHATSAPP = "212671361182";
+    const ADMIN_VALID_IDENTIFIERS = [
+      "sushidéliceNador",
+      "sushidelicenador",
+      "sushidélicenador@gmail.com",
+      "sushidelicenador@gmail.com"
+    ];
+    const ADMIN_PASSWORD_SECRET = "Jana2024";
+
+    // ==================== COMPLETE 18 CATEGORIES & EXACT UPDATED MENU ====================
+    const MENU_CATEGORIES = [
+      {
+        id: "cat-woks",
+        icon: "🥘",
+        artType: "wok",
+        nameFr: "Les Woks (Servis avec Riz)",
+        nameAr: "أطباق الووك (تُقدّم مع الأرز)",
+        subtitleFr: "Sautés au wok à la minute et accompagnés de riz parfumé",
+        subtitleAr: "مطهوة طازجة على طريقة الووك مع الأرز الأبيض",
+        items: [
+          { id: "wok-1", nameFr: "Wok Poulet Ananas", nameAr: "ووك دجاج بالأناناس", descFr: "Émincé de poulet sauté, ananas frais, légumes croquants, sauce aigre-douce, riz blanc", descAr: "شرائح دجاج سوتيه، أناناس طازج، خضار، صلصة حلوة وحامضة، أرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 70, tags: ["cooked"] },
+          { id: "wok-2", nameFr: "Wok Poulet Noix de Cajou", nameAr: "ووك دجاج بالكاجو", descFr: "Poulet sauté au wok, noix de cajou grillées, légumes sautés, riz blanc", descAr: "دجاج سوتيه، مكسرات الكاجو المحمصة، خضار، أرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 70, tags: ["cooked", "bestseller"] },
+          { id: "wok-3", nameFr: "Wok Poulet Épicé", nameAr: "ووك دجاج حار", descFr: "Poulet sauté relevé aux épices asiatiques, poivrons, oignons, riz blanc", descAr: "دجاج سوتيه بالتوابل الحارة، فلفل، بصل، أرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 70, tags: ["cooked"] },
+          { id: "wok-4", nameFr: "Wok Poulet Gingembre", nameAr: "ووك دجاج بالزنجبيل", descFr: "Poulet parfumé au gingembre frais, légumes croquants, sauce soja, riz blanc", descAr: "دجاج بالزنجبيل الطازج، خضار، صلصة صويا، أرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 70, tags: ["cooked"] },
+          { id: "wok-5", nameFr: "Wok Poulet Teriyaki", nameAr: "ووك دجاج تيرياكي", descFr: "Poulet caramélisé à la sauce teriyaki maison, sésame, légumes, riz blanc", descAr: "دجاج بصلصة تيرياكي، سمسم، خضار، أرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 70, tags: ["cooked", "bestseller"] },
+          { id: "wok-6", nameFr: "Wok Poulet Aigre Doux", nameAr: "ووك دجاج حلو وحامض", descFr: "Poulet tendre en sauce aigre-douce, poivrons, ananas, riz blanc", descAr: "دجاج طري بصلصة حلوة وحامضة، فلفل، أناناس، أرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 70, tags: ["cooked"] },
+          { id: "wok-7", nameFr: "Wok Boeuf Basilic", nameAr: "ووك لحم بقري بالريحان", descFr: "Émincé de boeuf sauté au basilic frais, légumes croquants, riz blanc", descAr: "شرائح لحم بقري بالريحان الطازج، خضار، أرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 95, tags: ["cooked"] },
+          { id: "wok-8", nameFr: "Wok Boeuf aux Brocolis", nameAr: "ووك لحم بقري بالبروكلي", descFr: "Boeuf tendre sauté avec fleurons de brocolis croquants, sauce wok, riz blanc", descAr: "لحم بقري طري مع البروكلي، صلصة الووك، أرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 95, tags: ["cooked"] },
+          { id: "wok-9", nameFr: "Wok Boeuf Épicé", nameAr: "ووك لحم بقري حار", descFr: "Boeuf sauté relevé aux épices, légumes croquants, riz blanc", descAr: "لحم بقري سوتيه حار، خضار، أرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 95, tags: ["cooked"] },
+          { id: "wok-10", nameFr: "Wok Thon Épicé", nameAr: "ووك تونة حار", descFr: "Morceaux de thon sautés au wok, sauce épicée, légumes croquants, riz blanc", descAr: "قطع تونة سوتيه، صلصة حارة، خضار، أرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 95, tags: ["cooked"] },
+          { id: "wok-11", nameFr: "Wok Crevettes Calamar Aigre doux", nameAr: "ووك قمرون وكلمار حلو وحامض", descFr: "Crevettes et calamars sautés, sauce aigre-douce, légumes, riz blanc", descAr: "قمرون وكلمار سوتيه، صلصة حلوة وحامضة، خضار، أرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 95, tags: ["cooked"] },
+          { id: "wok-12", nameFr: "Wok Saumon Aigre doux", nameAr: "ووك سلمون حلو وحامض", descFr: "Dés de saumon sautés au wok, sauce aigre-douce, légumes, riz blanc", descAr: "مكعبات سلمون سوتيه، صلصة حلوة وحامضة، خضار، أرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 105, tags: ["cooked"] },
+          { id: "wok-13", nameFr: "Wok Crevettes Ananas", nameAr: "ووك قمرون بالأناناس", descFr: "Crevettes sautées, morceaux d'ananas, légumes croquants, riz blanc", descAr: "قمرون سوتيه، قطع أناناس، خضار، أرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 105, tags: ["cooked"] },
+          { id: "wok-14", nameFr: "Wok Crevettes Noix de Cajou", nameAr: "ووك قمرون بالكاجو", descFr: "Crevettes sautées au wok, noix de cajou grillées, légumes, riz blanc", descAr: "قمرون سوتيه، كاجو محمص، خضار، أرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 105, tags: ["cooked"] },
+          { id: "wok-15", nameFr: "Wok Crevettes aux Brocolis", nameAr: "ووك قمرون بالبروكلي", descFr: "Crevettes sautées avec brocolis croquants, sauce wok maison, riz blanc", descAr: "قمرون سوتيه مع البروكلي، صلصة الووك، أرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 105, tags: ["cooked"] },
+          { id: "wok-16", nameFr: "Wok Fruits de Mer", nameAr: "ووك فواكه البحر", descFr: "Assortiment généreux de fruits de mer sautés au wok, légumes croquants, riz blanc", descAr: "تشكيلة غنية من فواكه البحر سوتيه، خضار، أرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 110, tags: ["cooked", "bestseller"] }
+        ]
+      },
+      {
+        id: "cat-nouilles",
+        icon: "🍜",
+        artType: "wok",
+        nameFr: "Nouilles Japonaises (Blé / Sarrasin)",
+        nameAr: "نودلز يابانية (قمح / حنطة سوداء)",
+        subtitleFr: "Nouilles sautées au wok aux légumes croquants et sauces maison",
+        subtitleAr: "نودلز مقلية بالووك مع الخضار الطازجة والصلصات الخاصة",
+        items: [
+          { id: "nou-1", nameFr: "Nouilles Végétariennes", nameAr: "نودلز بالخضار", descFr: "Nouilles japonaises sautées aux légumes croquants de saison", descAr: "نودلز يابانية سوتيه مع تشكيلة خضار طازجة", piecesFr: "Bol", piecesAr: "طبق", price: 60, tags: ["cooked"] },
+          { id: "nou-2", nameFr: "Nouilles Poulet", nameAr: "نودلز بالدجاج", descFr: "Nouilles japonaises sautées à l'émincé de poulet et légumes", descAr: "نودلز يابانية سوتيه بشرائح الدجاج والخضار", piecesFr: "Bol", piecesAr: "طبق", price: 70, tags: ["cooked", "bestseller"] },
+          { id: "nou-3", nameFr: "Nouilles Mixtes", nameAr: "نودلز ميكست", descFr: "Poulet, Crevettes, Boeuf et légumes sautés au wok", descAr: "دجاج، قمرون، لحم بقري وخضار سوتيه بالووك", piecesFr: "Bol", piecesAr: "طبق", price: 80, tags: ["cooked", "bestseller"] },
+          { id: "nou-4", nameFr: "Nouilles Boeuf", nameAr: "نودلز باللحم البقري", descFr: "Nouilles japonaises sautées au boeuf tendre et légumes", descAr: "نودلز يابانية سوتيه باللحم البقري والخضار", piecesFr: "Bol", piecesAr: "طبق", price: 95, tags: ["cooked"] },
+          { id: "nou-5", nameFr: "Nouilles Crevettes & Calamars", nameAr: "نودلز قمرون وكلمار", descFr: "Nouilles japonaises sautées aux crevettes, calamars et légumes", descAr: "نودلز يابانية سوتيه بالقمرون والكلمار والخضار", piecesFr: "Bol", piecesAr: "طبق", price: 95, tags: ["cooked"] },
+          { id: "nou-6", nameFr: "Nouilles Crevettes", nameAr: "نودلز بالقمرون", descFr: "Nouilles japonaises sautées aux crevettes et légumes croquants", descAr: "نودلز يابانية سوتيه بالقمرون والخضار", piecesFr: "Bol", piecesAr: "طبق", price: 105, tags: ["cooked"] },
+          { id: "nou-7", nameFr: "Nouilles Fruits de Mer", nameAr: "نودلز فواكه البحر", descFr: "Fruits de mer sautés au wok (sauce sucrée / sauce salée au choix)", descAr: "فواكه البحر سوتيه بالووك (صلصة حلوة أو مالحة)", piecesFr: "Bol", piecesAr: "طبق", price: 110, tags: ["cooked"] }
+        ]
+      },
+      {
+        id: "cat-rlx-printemps",
+        icon: "🌿",
+        artType: "roll",
+        nameFr: "RLX Printemps «4pcs»",
+        nameAr: "رولز الربيع (4 قطع)",
+        subtitleFr: "Rouleaux frais roulés dans la feuille de riz ou de soja",
+        subtitleAr: "رولز طازجة ملفوفة بورق الأرز أو الصويا",
+        items: [
+          { id: "rlx-1", nameFr: "Slim L'empereur 4PCS", nameAr: "سليم الإمبراطور 4 قطع", descFr: "Feuille de Soja, Crevette tempura, Mangue, Saumon fumé, Salade, Anguille, Cream cheese, Tobiko", descAr: "ورق الصويا، قمرون تمبورا، مانجو، سلمون مدخن، سلطة، أنقليس، جبن كريمي، توبيكو", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 55, tags: ["bestseller"], badgeFr: "Signature 👑", badgeAr: "مميز 👑" },
+          { id: "rlx-2", nameFr: "RLX Slim Saumon 4PCS", nameAr: "رول سليم سلمون 4 قطع", descFr: "Saumon cuit, Crevette tempura, Mangue, Fraise, Laitue, Tobiko", descAr: "سلمون مطبوخ، قمرون تمبورا، مانجو، فراولة، خس، توبيكو", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 50, tags: ["cooked"] },
+          { id: "rlx-3", nameFr: "Slim Nuage 4PCS", nameAr: "سليم نياج 4 قطع", descFr: "Crevette tempura, Saumon tartare, Mangue, Laitue, Avocat, Tobiko", descAr: "قمرون تمبورا، تارتار سلمون، مانجو، خس، أفوكادو، توبيكو", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 50, tags: [] },
+          { id: "rlx-4", nameFr: "Slim Crabe 4PCS", nameAr: "سليم سلطعون 4 قطع", descFr: "Chair de Crabe, Mangue, Fraise, Avocat, Laitue, Tobiko", descAr: "لحم السلطعون، مانجو، فراولة، أفوكادو، خس، توبيكو", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 50, tags: ["cooked"] },
+          { id: "rlx-5", nameFr: "Slim Nirvana Rolls 4PCS", nameAr: "سليم نيرفانا رولز 4 قطع", descFr: "Feuille de nori, Crevette tempura, Thon, Avocat, Cream cheese, Laitue, Saumon, Tobiko", descAr: "ورق النوري، قمرون تمبورا، تونة، أفوكادو، جبن كريمي، خس، سلمون، توبيكو", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 50, tags: ["bestseller"] },
+          { id: "rlx-6", nameFr: "Slim Thon Rolls 4PCS", nameAr: "سليم تونة رولز 4 قطع", descFr: "Thon tartare, Mangue, Concombre, Laitue, Goma Wakamé, Cream cheese, Tobiko", descAr: "تارتار تونة، مانجو، خيار، خس، واكامي، جبن كريمي، توبيكو", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 45, tags: [] },
+          { id: "rlx-7", nameFr: "RLX de Printemps Saumon 4PCS", nameAr: "رول الربيع سلمون 4 قطع", descFr: "Saumon, Surimi, Avocat, Tobiko, Cream cheese", descAr: "سلمون، سوريمي، أفوكادو، توبيكو، جبن كريمي", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 50, tags: [] },
+          { id: "rlx-8", nameFr: "Sunshine 4PCS", nameAr: "صن شاين 4 قطع", descFr: "Saumon, Thon, Surimi, Avocat, Poisson blanc", descAr: "سلمون، تونة، سوريمي، أفوكادو، سمك أبيض", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 45, tags: [] },
+          { id: "rlx-9", nameFr: "RLX Crevettes 4PCS", nameAr: "رول قمرون 4 قطع", descFr: "Crevette, Surimi, Avocat, Cream cheese", descAr: "قمرون، سوريمي، أفوكادو، جبن كريمي", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 35, tags: ["cooked"] },
+          { id: "rlx-10", nameFr: "RLX Thon 4PCS", nameAr: "رول تونة 4 قطع", descFr: "Thon, Surimi, Avocat, Cream cheese", descAr: "تونة، سوريمي، أفوكادو، جبن كريمي", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 45, tags: [] }
+        ]
+      },
+      {
+        id: "cat-brochettes-nems",
+        icon: "🍢",
+        artType: "brochette",
+        nameFr: "Brochettes / Nems / Fritures",
+        nameAr: "بروشيت / نيم / مقليات",
+        subtitleFr: "Brochettes grillées (3 pcs), nems croustillants et fritures dorées",
+        subtitleAr: "بروشيت مشوية (3 قطع)، نيم مقرمش ومقليات ذهبية",
+        items: [
+          { id: "bnf-1", nameFr: "Brochettes Boulettes de Poulet (3 PCS)", nameAr: "بروشيت كفتة الدجاج (3 قطع)", descFr: "3 brochettes de boulettes de poulet grillées à la sauce yakitori", descAr: "3 أسياخ كفتة دجاج مشوية بصلصة ياكيتوري", piecesFr: "3 pcs", piecesAr: "3 قطع", price: 60, tags: ["cooked"] },
+          { id: "bnf-2", nameFr: "Brochettes Poulet (3 PCS)", nameAr: "بروشيت دجاج (3 قطع)", descFr: "3 brochettes de poulet tendre grillé et caramélisé", descAr: "3 أسياخ دجاج طري مشوي", piecesFr: "3 pcs", piecesAr: "3 قطع", price: 60, tags: ["cooked"] },
+          { id: "bnf-3", nameFr: "Brochettes Boeuf au fromage (3 PCS)", nameAr: "بروشيت لحم بقري بالجبن (3 قطع)", descFr: "3 brochettes de boeuf fondant au fromage", descAr: "3 أسياخ لحم بقري محشو بالجبن", piecesFr: "3 pcs", piecesAr: "3 قطع", price: 65, tags: ["cooked", "bestseller"] },
+          { id: "bnf-4", nameFr: "Brochettes Mixtes (3 PCS)", nameAr: "بروشيت ميكست (3 قطع)", descFr: "Saumon + Fromage + Poulet (3 brochettes assorties)", descAr: "سلمون + جبن + دجاج (3 أسياخ متنوعة)", piecesFr: "3 pcs", piecesAr: "3 قطع", price: 70, tags: ["cooked"] },
+          { id: "bnf-5", nameFr: "Brochettes Saumon (3 PCS)", nameAr: "بروشيت سلمون (3 قطع)", descFr: "3 brochettes de pavés de saumon frais grillés", descAr: "3 أسياخ سلمون طازج مشوي", piecesFr: "3 pcs", piecesAr: "3 قطع", price: 80, tags: ["cooked"] },
+          { id: "bnf-6", nameFr: "Nems au Poulet", nameAr: "نيم بالدجاج", descFr: "Nems croustillants farcis au poulet, accompagnés de menthe et sauce", descAr: "نيم مقرمش محشو بالدجاج مع النعناع والصلصة", piecesFr: "Portion", piecesAr: "طبق", price: 60, tags: ["cooked", "crunchy"] },
+          { id: "bnf-7", nameFr: "Nems au Fromage", nameAr: "نيم بالجبن", descFr: "Nems croustillants au fromage fondant", descAr: "نيم مقرمش محشو بالجبن الذائب", piecesFr: "Portion", piecesAr: "طبق", price: 60, tags: ["cooked", "crunchy"] },
+          { id: "bnf-8", nameFr: "Nems au Saumon", nameAr: "نيم بالسلمون", descFr: "Nems croustillants farcis au saumon", descAr: "نيم مقرمش محشو بالسلمون", piecesFr: "Portion", piecesAr: "طبق", price: 80, tags: ["cooked", "crunchy"] },
+          { id: "bnf-9", nameFr: "Nems aux Crevettes", nameAr: "نيم بالقمرون", descFr: "Nems croustillants farcis aux crevettes", descAr: "نيم مقرمش محشو بالقمرون", piecesFr: "Portion", piecesAr: "طبق", price: 90, tags: ["cooked", "crunchy"] },
+          { id: "bnf-10", nameFr: "Poulet Frit", nameAr: "دجاج مقلي مقرمش", descFr: "Morceaux de poulet croustillants dorés", descAr: "قطع دجاج مقرمشة ذهبية", piecesFr: "Portion", piecesAr: "طبق", price: 65, tags: ["cooked", "crunchy"] },
+          { id: "bnf-11", nameFr: "Boeuf au Fromage pané", nameAr: "لحم بقري بالجبن باني", descFr: "Brochettes boeuf fromage panées et croustillantes", descAr: "لحم بقري بالجبن مغلف ومقلي مقرمش", piecesFr: "Portion", piecesAr: "طبق", price: 70, tags: ["cooked", "crunchy", "bestseller"] },
+          { id: "bnf-12", nameFr: "Croquettes de Saumon", nameAr: "كروكيت السلمون", descFr: "Croquettes dorées au saumon frais et herbes", descAr: "كروكيت ذهبية بالسلمون الطازج", piecesFr: "Portion", piecesAr: "طبق", price: 80, tags: ["cooked", "crunchy"] },
+          { id: "bnf-13", nameFr: "Crevettes Panées", nameAr: "قمرون باني", descFr: "Crevettes panées au panko croustillant", descAr: "قمرون مقلي مقرمش بالبانكو", piecesFr: "Portion", piecesAr: "طبق", price: 85, tags: ["cooked", "crunchy"] },
+          { id: "bnf-14", nameFr: "Crevettes Croustillantes", nameAr: "قمرون كروستيون", descFr: "Beignets de crevettes ultra croustillants et sauce maison", descAr: "قمرون مقرمش جداً مع صلصة خاصة", piecesFr: "Portion", piecesAr: "طبق", price: 95, tags: ["cooked", "crunchy"] }
+        ]
+      },
+      {
+        id: "cat-thai",
+        icon: "🍛",
+        artType: "wok",
+        nameFr: "Spécialités Thaï & Vapeur",
+        nameAr: "أطباق تايلاندية ومبخرة",
+        subtitleFr: "Curry parfumé, Phad Thaï, Riz Thaï, Saté et Bouchées Vapeur",
+        subtitleAr: "كاري عطري، باد تاي، أرز تاي، ساتيه وبوشيه على البخار",
+        items: [
+          { id: "thai-1", nameFr: "Poulet Curry (Rouge, Vert ou Jaune)", nameAr: "دجاج بالكاري (أحمر، أخضر أو أصفر)", descFr: "Émincé de poulet au lait de coco et curry thaï au choix, servi avec riz", descAr: "دجاج بحليب جوز الهند والكاري التايلاندي مع الأرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 75, tags: ["cooked"] },
+          { id: "thai-2", nameFr: "Boeuf Curry", nameAr: "لحم بقري بالكاري", descFr: "Boeuf tendre mijoté au curry thaï et lait de coco, servi avec riz", descAr: "لحم بقري مطهو بالكاري التايلاندي وحليب جوز الهند مع الأرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 95, tags: ["cooked"] },
+          { id: "thai-3", nameFr: "Crevettes Curry", nameAr: "قمرون بالكاري", descFr: "Crevettes sautées au curry thaï et lait de coco, servi avec riz", descAr: "قمرون بالكاري التايلاندي وحليب جوز الهند مع الأرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 105, tags: ["cooked"] },
+          { id: "thai-4", nameFr: "Fruits de Mer Curry", nameAr: "فواكه البحر بالكاري", descFr: "Assortiment de fruits de mer au curry thaï, servi avec riz", descAr: "تشكيلة فواكه البحر بالكاري التايلاندي مع الأرز", piecesFr: "Plat + Riz", piecesAr: "طبق + أرز", price: 110, tags: ["cooked"] },
+          { id: "thai-5", nameFr: "Phad Thaï Poulet", nameAr: "باد تاي دجاج", descFr: "Nouilles de riz sautées au poulet, cacahuètes concassées, soja et citron vert", descAr: "نودلز الأرز مقلية بالدجاج، فول سوداني، صويا وليمون", piecesFr: "Assiette", piecesAr: "طبق", price: 70, tags: ["cooked", "bestseller"] },
+          { id: "thai-6", nameFr: "Phad Thaï Boeuf", nameAr: "باد تاي لحم بقري", descFr: "Nouilles de riz sautées au boeuf, cacahuètes concassées et légumes", descAr: "نودلز الأرز مقلية باللحم البقري والفول السوداني", piecesFr: "Assiette", piecesAr: "طبق", price: 95, tags: ["cooked"] },
+          { id: "thai-7", nameFr: "Phad Thaï Crevettes", nameAr: "باد تاي قمرون", descFr: "Nouilles de riz sautées aux crevettes, cacahuètes et citron vert", descAr: "نودلز الأرز مقلية بالقمرون والفول السوداني", piecesFr: "Assiette", piecesAr: "طبق", price: 105, tags: ["cooked", "bestseller"] },
+          { id: "thai-8", nameFr: "Riz Thaï Poulet", nameAr: "أرز تاي دجاج", descFr: "Riz parfumé sauté au wok avec poulet, oeuf, légumes et épices thaï", descAr: "أرز مقلي بالووك مع الدجاج، بيض، خضار وتوابل تايلاندية", piecesFr: "Assiette", piecesAr: "طبق", price: 70, tags: ["cooked"] },
+          { id: "thai-9", nameFr: "Riz Thaï Boeuf", nameAr: "أرز تاي لحم بقري", descFr: "Riz sauté au wok avec boeuf tendre, légumes et aromates thaï", descAr: "أرز مقلي بالووك مع اللحم البقري والخضار", piecesFr: "Assiette", piecesAr: "طبق", price: 95, tags: ["cooked"] },
+          { id: "thai-10", nameFr: "Riz Thaï Crevettes", nameAr: "أرز تاي قمرون", descFr: "Riz sauté au wok avec crevettes, légumes et aromates thaï", descAr: "أرز مقلي بالووك مع القمرون والخضار", piecesFr: "Assiette", piecesAr: "طبق", price: 105, tags: ["cooked"] },
+          { id: "thai-11", nameFr: "Riz Thaï Fruits de Mer", nameAr: "أرز تاي فواكه البحر", descFr: "Riz sauté au wok avec fruits de mer et légumes croquants", descAr: "أرز مقلي بالووك مع فواكه البحر والخضار", piecesFr: "Assiette", piecesAr: "طبق", price: 110, tags: ["cooked"] },
+          { id: "thai-12", nameFr: "Poulet Saté", nameAr: "دجاج ساتيه", descFr: "Émincé de poulet en sauce saté onctueuse aux cacahuètes", descAr: "شرائح دجاج بصلصة الساتيه الغنية", piecesFr: "Assiette", piecesAr: "طبق", price: 70, tags: ["cooked"] },
+          { id: "thai-13", nameFr: "Boeuf Saté", nameAr: "لحم بقري ساتيه", descFr: "Boeuf sauté en sauce saté aux épices douces", descAr: "لحم بقري سوتيه بصلصة الساتيه", piecesFr: "Assiette", piecesAr: "طبق", price: 95, tags: ["cooked"] },
+          { id: "thai-14", nameFr: "Bouchée Vapeur 5PCS", nameAr: "بوشيه على البخار 5 قطع", descFr: "5 bouchées vapeur farcies au Poulet + Crevettes", descAr: "5 قطع بوشيه مطهوة على البخار محشوة بالدجاج والقمرون", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 65, tags: ["cooked"] },
+          { id: "thai-15", nameFr: "Gyoza Vapeur 6PCS", nameAr: "غيوزا على البخار 6 قطع", descFr: "6 raviolis japonais vapeur farcis aux Crevettes", descAr: "6 قطع رافيولي ياباني على البخار محشوة بالقمرون", piecesFr: "6 pcs", piecesAr: "6 قطع", price: 95, tags: ["cooked"] }
+        ]
+      },
+      {
+        id: "cat-rolls-fry",
+        icon: "🔥",
+        artType: "roll",
+        nameFr: "Sushi Rolls Fry & Pizza Sushi",
+        nameAr: "سوشي رولز مقلي وبيتزا سوشي",
+        subtitleFr: "Rouleaux chauds croustillants panés au panko et Pizza Sushi gourmandes",
+        subtitleAr: "رولز ساخنة مقرمشة بالبانكو وبيتزا سوشي مميزة",
+        items: [
+          { id: "fry-1", nameFr: "Golden Crunchy 5PCS", nameAr: "غولدن كرانشي 5 قطع", descFr: "Feuille de soja, Saumon, Crabe, Mangue, Avocat, Riz", descAr: "ورق الصويا، سلمون، سلطعون، مانجو، أفوكادو، أرز", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 45, tags: ["crunchy", "cooked", "bestseller"] },
+          { id: "fry-2", nameFr: "Supreme Crunchy 5PCS", nameAr: "سوبريم كرانشي 5 قطع", descFr: "Feuille de soja, Anguille, Crabe, Cream cheese, Avocat, Riz, Tobiko", descAr: "ورق الصويا، أنقليس، سلطعون، جبن كريمي، أفوكادو، أرز، توبيكو", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 50, tags: ["crunchy", "cooked"] },
+          { id: "fry-3", nameFr: "Crispy Saumon 6PCS", nameAr: "كريسبي سلمون 6 قطع", descFr: "Saumon, Mangue, Cream cheese, Tobiko", descAr: "سلمون، مانجو، جبن كريمي، توبيكو", piecesFr: "6 pcs", piecesAr: "6 قطع", price: 70, tags: ["crunchy", "bestseller"] },
+          { id: "fry-4", nameFr: "RLX Saumon Frit 4PCS", nameAr: "رول سلمون مقلي 4 قطع", descFr: "Saumon, Surimi, Cream cheese, Avocat", descAr: "سلمون، سوريمي، جبن كريمي، أفوكادو", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 50, tags: ["crunchy", "cooked"] },
+          { id: "fry-5", nameFr: "La Perle Noire 5PCS", nameAr: "اللؤلؤة السوداء 5 قطع", descFr: "Saumon, Crevette tempura, Mangue, Cream cheese, Surimi", descAr: "سلمون، قمرون تمبورا، مانجو، جبن كريمي، سوريمي", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 55, tags: ["crunchy", "cooked"] },
+          { id: "fry-6", nameFr: "Crunchy 5PCS", nameAr: "كرانشي 5 قطع", descFr: "Surimi, Avocat, Crevette, Cream cheese", descAr: "سوريمي، أفوكادو، قمرون، جبن كريمي", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 40, tags: ["crunchy", "cooked", "bestseller"] },
+          { id: "fry-7", nameFr: "Volcano 5PCS", nameAr: "فولكانو 5 قطع", descFr: "Saumon, Cream cheese, Sauce piquante", descAr: "سلمون، جبن كريمي، صلصة حارة", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 35, tags: ["crunchy", "cooked"] },
+          { id: "fry-8", nameFr: "Thon Flash 5PCS", nameAr: "تونة فلاش 5 قطع", descFr: "Thon, Avocat pané croustillant", descAr: "تونة، أفوكادو مقرمش", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 35, tags: ["crunchy", "cooked"] },
+          { id: "fry-9", nameFr: "Saumon Flash 5PCS", nameAr: "سلمون فلاش 5 قطع", descFr: "Saumon, Avocat, Cream cheese", descAr: "سلمون، أفوكادو، جبن كريمي", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 40, tags: ["crunchy", "cooked"] },
+          { id: "fry-10", nameFr: "Eby Flash 5PCS", nameAr: "إيبي فلاش 5 قطع", descFr: "Crevette, Avocat, Cream cheese", descAr: "قمرون، أفوكادو، جبن كريمي", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 35, tags: ["crunchy", "cooked"] },
+          { id: "fry-11", nameFr: "Pizza Saumon 8PCS", nameAr: "بيتزا سلمون 8 قطع", descFr: "Galette de riz croustillante, Saumon, Surimi, Avocat, Tobiko, Cream cheese", descAr: "قاعدة أرز مقرمشة، سلمون، سوريمي، أفوكادو، توبيكو، جبن كريمي", piecesFr: "8 pcs", piecesAr: "8 قطع", price: 50, tags: ["crunchy", "bestseller"] },
+          { id: "fry-12", nameFr: "Pizza Thon 8PCS", nameAr: "بيتزا تونة 8 قطع", descFr: "Galette de riz croustillante, Thon, Surimi, Avocat, Tobiko, Cream cheese", descAr: "قاعدة أرز مقرمشة، تونة، سوريمي، أفوكادو، توبيكو، جبن كريمي", piecesFr: "8 pcs", piecesAr: "8 قطع", price: 45, tags: ["crunchy"] },
+          { id: "fry-13", nameFr: "Pizza Rainbow 8PCS", nameAr: "بيتزا رينبو 8 قطع", descFr: "Crabe, Surimi, Concombre, Avocat, Tobiko, Mangue", descAr: "سلطعون، سوريمي، خيار، أفوكادو، توبيكو، مانجو", piecesFr: "8 pcs", piecesAr: "8 قطع", price: 50, tags: ["crunchy", "cooked"] }
+        ]
+      },
+      {
+        id: "cat-special-4",
+        icon: "✨",
+        artType: "roll",
+        nameFr: "Special Rolls «4pcs»",
+        nameAr: "سبيسيال رولز (4 قطع)",
+        subtitleFr: "Créations signatures du chef riches en saveurs",
+        subtitleAr: "إبداعات الشيف الخاصة الغنية بالنكهات",
+        items: [
+          { id: "sp4-1", nameFr: "Dragon d'Or", nameAr: "دراغون دور", descFr: "Crevettes Tempura, Concombre, Avocat, Cream cheese, Anguilles, Mangue", descAr: "قمرون تمبورا، خيار، أفوكادو، جبن كريمي، أنقليس، مانجو", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 45, tags: ["bestseller"], badgeFr: "Chef ✨", badgeAr: "الشيف ✨" },
+          { id: "sp4-2", nameFr: "Fantasia", nameAr: "فانتازيا", descFr: "Feuille de soja, Riz, Chair de Crabe, Anguille Tempura, Cream cheese, Avocat, Tobiko", descAr: "ورق الصويا، أرز، لحم السلطعون، أنقليس تمبورا، جبن كريمي، أفوكادو، توبيكو", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 45, tags: ["cooked"] },
+          { id: "sp4-3", nameFr: "Fuity Rolls", nameAr: "فويتي رولز", descFr: "Riz, Feuille de soja, Crevette panée, Ananas, Saumon flambé, Tobiko", descAr: "أرز، ورق الصويا، قمرون باني، أناناس، سلمون مشوي، توبيكو", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 50, tags: ["cooked"] },
+          { id: "sp4-4", nameFr: "Hawaiian Rolls", nameAr: "هاوايان رولز", descFr: "Crevette panée, Crabe, Mangue, Avocat, Saumon, Tobiko", descAr: "قمرون باني، سلطعون، مانجو، أفوكادو، سلمون، توبيكو", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 50, tags: [] },
+          { id: "sp4-5", nameFr: "Norvegian Rolls", nameAr: "نورفيجيان رولز", descFr: "Saumon fumé, Cream cheese, Avocat, Concombre, Saumon cru", descAr: "سلمون مدخن، جبن كريمي، أفوكادو، خيار، سلمون طازج", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 50, tags: ["bestseller"] },
+          { id: "sp4-6", nameFr: "Tiger d'Asie", nameAr: "تايغر آسيا", descFr: "Crevettes panée, Avocat, Cream cheese, Crevettes cuites", descAr: "قمرون باني، أفوكادو، جبن كريمي، قمرون مطبوخ", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 45, tags: ["cooked"] },
+          { id: "sp4-7", nameFr: "Méditerranéen Rolls", nameAr: "ميديتيرانيان رولز", descFr: "Riz, Poisson Blanc, Concombre, Avocat, Cream cheese, Thon mi-cuit épicé, Goma Wakamé", descAr: "أرز، سمك أبيض، خيار، أفوكادو، جبن كريمي، تونة نصف مطهوة حارة، واكامي", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 45, tags: [] },
+          { id: "sp4-8", nameFr: "Ocean Bleu", nameAr: "أوسيان بلو", descFr: "Crevette Tempura, Avocat, Concombre, Mangue, Tartare de Thon, sauce mayonnaise épicée", descAr: "قمرون تمبورا، أفوكادو، خيار، مانجو، تارتار تونة، مايونيز حار", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 45, tags: [] },
+          { id: "sp4-9", nameFr: "Philadelphia Roll", nameAr: "فيلادلفيا رول", descFr: "Saumon, Crevette Panée, Surimi, Avocat, Cream cheese", descAr: "سلمون، قمرون باني، سوريمي، أفوكادو، جبن كريمي", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 50, tags: ["bestseller"] },
+          { id: "sp4-10", nameFr: "Oslo Roll", nameAr: "أوسلو رول", descFr: "Saumon, Surimi, Avocat, Cream cheese", descAr: "سلمون، سوريمي، أفوكادو، جبن كريمي", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 45, tags: [] }
+        ]
+      },
+      {
+        id: "cat-special-5",
+        icon: "👑",
+        artType: "roll",
+        nameFr: "Special Rolls Large «5pcs»",
+        nameAr: "سبيسيال رولز لارج (5 قطع)",
+        subtitleFr: "Généreux rolls grand format en 5 pièces",
+        subtitleAr: "رولز كبيرة الحجم وغنية من 5 قطع",
+        items: [
+          { id: "sp5-1", nameFr: "Fresh (5pcs)", nameAr: "فريش (5 قطع)", descFr: "Saumon, Cream cheese, Crevettes Tempura, Avocat, Tobiko", descAr: "سلمون، جبن كريمي، قمرون تمبورا، أفوكادو، توبيكو", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 55, tags: ["bestseller"] },
+          { id: "sp5-2", nameFr: "Tasty (5pcs)", nameAr: "تيستي (5 قطع)", descFr: "Feuille de soja, Anguille Tempura, Crevette Tempura, Concombre, Cream cheese, Avocat, Tobiko", descAr: "ورق الصويا، أنقليس تمبورا، قمرون تمبورا، خيار، جبن كريمي، أفوكادو، توبيكو", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 70, tags: ["cooked", "bestseller"] },
+          { id: "sp5-3", nameFr: "Supreme (5pcs)", nameAr: "سوبريم (5 قطع)", descFr: "Feuille de soja, Saumon cuit, Crevette tempura, Mangue, Avocat, Tobiko, Anguilles, Cream Cheese", descAr: "ورق الصويا، سلمون مطبوخ، قمرون تمبورا، مانجو، أفوكادو، توبيكو، أنقليس، جبن كريمي", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 65, tags: ["cooked"] },
+          { id: "sp5-4", nameFr: "Big Bang (5pcs)", nameAr: "بيغ بانغ (5 قطع)", descFr: "Feuille de soja, Crevette tempura, Surimi, Cream cheese, Avocat, Tobiko, Sauce piquante", descAr: "ورق الصويا، قمرون تمبورا، سوريمي، جبن كريمي، أفوكادو، توبيكو، صلصة حارة", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 65, tags: ["cooked"] },
+          { id: "sp5-5", nameFr: "Mango Tango (5pcs)", nameAr: "مانجو تانغو (5 قطع)", descFr: "Crevette tempura, Chair de Crabe, Avocat, Tobiko, Cream cheese, Mangue", descAr: "قمرون تمبورا، لحم السلطعون، أفوكادو، توبيكو، جبن كريمي، مانجو", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 50, tags: ["cooked", "bestseller"] },
+          { id: "sp5-6", nameFr: "Philly Roll (5pcs)", nameAr: "فيلي رول (5 قطع)", descFr: "Saumon Fumé, Avocat, Cream cheese, Surimi, Tobiko", descAr: "سلمون مدخن، أفوكادو، جبن كريمي، سوريمي، توبيكو", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 55, tags: [] },
+          { id: "sp5-7", nameFr: "Futo Maki (5pcs)", nameAr: "فوتو ماكي (5 قطع)", descFr: "Thon, Crevette tempura, Saumon, Surimi, Avocat, Cream cheese", descAr: "تونة، قمرون تمبورا، سلمون، سوريمي، أفوكادو، جبن كريمي", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 60, tags: [] },
+          { id: "sp5-8", nameFr: "Alaskan (5pcs)", nameAr: "ألاسكان (5 قطع)", descFr: "Saumon pané, Surimi, Avocat, Cream cheese, Massago", descAr: "سلمون باني، سوريمي، أفوكادو، جبن كريمي، ماساغو", piecesFr: "5 pcs", piecesAr: "5 قطع", price: 55, tags: ["cooked"] }
+        ]
+      },
+      {
+        id: "cat-california",
+        icon: "🥑",
+        artType: "roll",
+        nameFr: "California «4pcs» — Prix Unique 25 DH",
+        nameAr: "كاليفورنيا (4 قطع) — ثمن موحد 25 درهم",
+        subtitleFr: "Tous nos California Rolls à 25 DH seulement",
+        subtitleAr: "جميع أصناف كاليفورنيا رولز بـ 25 درهم فقط",
+        items: [
+          { id: "cal-1", nameFr: "California Tobiko", nameAr: "كاليفورنيا توبيكو", descFr: "Saumon, Surimi, Avocat, Concombre, Crème cheese, Tobiko", descAr: "سلمون، سوريمي، أفوكادو، خيار، جبن كريمي، توبيكو", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 25, tags: ["bestseller"], badgeFr: "Offre 25 DH", badgeAr: "عرض 25 درهم" },
+          { id: "cal-2", nameFr: "California Eby Fry", nameAr: "كاليفورنيا إيبي فراي", descFr: "Crevette panée, Avocat, Ciboulette", descAr: "قمرون باني، أفوكادو، ثوم معمر", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 25, tags: ["cooked", "bestseller"], badgeFr: "Offre 25 DH", badgeAr: "عرض 25 درهم" },
+          { id: "cal-3", nameFr: "California Red", nameAr: "كاليفورنيا ريد", descFr: "Crevette panée, Avocat, Cream cheese, Tobiko rouge", descAr: "قمرون باني، أفوكادو، جبن كريمي، توبيكو أحمر", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 25, tags: ["cooked"], badgeFr: "Offre 25 DH", badgeAr: "عرض 25 درهم" },
+          { id: "cal-4", nameFr: "California Massago", nameAr: "كاليفورنيا ماساغو", descFr: "Surimi, Avocat, Massago", descAr: "سوريمي، أفوكادو، ماساغو", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 25, tags: ["cooked"], badgeFr: "Offre 25 DH", badgeAr: "عرض 25 درهم" },
+          { id: "cal-5", nameFr: "California Salamon", nameAr: "كاليفورنيا سلمون تمبورا", descFr: "Saumon Tempura, Avocat, Cream cheese, Massago", descAr: "سلمون تمبورا، أفوكادو، جبن كريمي، ماساغو", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 25, tags: ["cooked"], badgeFr: "Offre 25 DH", badgeAr: "عرض 25 درهم" },
+          { id: "cal-6", nameFr: "California Sesame", nameAr: "كاليفورنيا سمسم", descFr: "Saumon, Avocat, Sésame grillé", descAr: "سلمون، أفوكادو، سمسم محمص", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 25, tags: [], badgeFr: "Offre 25 DH", badgeAr: "عرض 25 درهم" },
+          { id: "cal-7", nameFr: "California Classic Saumon", nameAr: "كاليفورنيا كلاسيك سلمون", descFr: "Saumon, Avocat, Concombre, Mayonnaise", descAr: "سلمون، أفوكادو، خيار، مايونيز", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 25, tags: [], badgeFr: "Offre 25 DH", badgeAr: "عرض 25 درهم" },
+          { id: "cal-8", nameFr: "California Kamikaze", nameAr: "كاليفورنيا كاميكازي", descFr: "Peau de Saumon croustillante, Avocat, Surimi, Crème cheese", descAr: "جلد سلمون مقرمش، أفوكادو، سوريمي، جبن كريمي", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 25, tags: ["cooked"], badgeFr: "Offre 25 DH", badgeAr: "عرض 25 درهم" },
+          { id: "cal-9", nameFr: "California Black", nameAr: "كاليفورنيا بلاك", descFr: "Avocat, Chair de Crabe, Tobiko noir", descAr: "أفوكادو، لحم السلطعون، توبيكو أسود", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 25, tags: ["cooked"], badgeFr: "Offre 25 DH", badgeAr: "عرض 25 درهم" },
+          { id: "cal-10", nameFr: "California Shishimi", nameAr: "كاليفورنيا شيشيمي", descFr: "Thon, Avocat, Shishimi (Épicé)", descAr: "تونة، أفوكادو، توابل شيشيمي الحارة", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 25, tags: [], badgeFr: "Offre 25 DH", badgeAr: "عرض 25 درهم" }
+        ]
+      },
+      {
+        id: "cat-maki",
+        icon: "🍙",
+        artType: "maki",
+        nameFr: "Maki «8PCS»",
+        nameAr: "ماكي (8 قطع)",
+        subtitleFr: "Rouleaux traditionnels entourés d'algue nori croustillante",
+        subtitleAr: "رولز يابانية تقليدية ملفوفة بورق النوري",
+        items: [
+          { id: "maki-1", nameFr: "Maki Concombre", nameAr: "ماكي خيار", descFr: "Riz vinaigré, concombre frais croquant, algue nori", descAr: "أرز ياباني، خيار طازج، ورق النوري", piecesFr: "8 pcs", piecesAr: "8 قطع", price: 20, tags: ["cooked"] },
+          { id: "maki-2", nameFr: "Maki Avocat", nameAr: "ماكي أفوكادو", descFr: "Riz vinaigré, avocat fondant, algue nori", descAr: "أرز ياباني، أفوكادو طري، ورق النوري", piecesFr: "8 pcs", piecesAr: "8 قطع", price: 20, tags: ["cooked"] },
+          { id: "maki-3", nameFr: "Maki Surimi", nameAr: "ماكي سوريمي", descFr: "Riz vinaigré, bâtonnet de surimi, algue nori", descAr: "أرز ياباني، سوريمي، ورق النوري", piecesFr: "8 pcs", piecesAr: "8 قطع", price: 25, tags: ["cooked"] },
+          { id: "maki-4", nameFr: "Maki Thon", nameAr: "ماكي تونة", descFr: "Riz vinaigré, thon rouge frais, algue nori", descAr: "أرز ياباني، تونة حمراء طازجة، ورق النوري", piecesFr: "8 pcs", piecesAr: "8 قطع", price: 30, tags: [] },
+          { id: "maki-5", nameFr: "Maki Saumon Avocat", nameAr: "ماكي سلمون أفوكادو", descFr: "Riz vinaigré, saumon frais, avocat fondant, algue nori", descAr: "أرز ياباني، سلمون طازج، أفوكادو، ورق النوري", piecesFr: "8 pcs", piecesAr: "8 قطع", price: 30, tags: ["bestseller"] },
+          { id: "maki-6", nameFr: "Maki Crevette", nameAr: "ماكي قمرون", descFr: "Riz vinaigré, crevette cuite, algue nori", descAr: "أرز ياباني، قمرون مطبوخ، ورق النوري", piecesFr: "8 pcs", piecesAr: "8 قطع", price: 30, tags: ["cooked"] },
+          { id: "maki-7", nameFr: "Maki Saumon", nameAr: "ماكي سلمون", descFr: "Riz vinaigré, saumon frais, algue nori", descAr: "أرز ياباني، سلمون طازج، ورق النوري", piecesFr: "8 pcs", piecesAr: "8 قطع", price: 30, tags: ["bestseller"] },
+          { id: "maki-8", nameFr: "Maki Saumon Cheese", nameAr: "ماكي سلمون بالجبن", descFr: "Riz vinaigré, saumon frais, cream cheese onctueux, algue nori", descAr: "أرز ياباني، سلمون طازج، جبن كريمي، ورق النوري", piecesFr: "8 pcs", piecesAr: "8 قطع", price: 35, tags: ["bestseller"] }
+        ]
+      },
+      {
+        id: "cat-gunkan-nigiri",
+        icon: "🍣",
+        artType: "nigiri",
+        nameFr: "Gunkan / Temaki / Sashimi / Nigiris",
+        nameAr: "غونكان / تيماكي / ساشيمي / نيغيري",
+        subtitleFr: "La pureté du poisson frais découpé à la minute par nos maîtres sushis",
+        subtitleAr: "نقاء الأسماك الطازجة المقطعة عند الطلب على يد أمهر الطهاة",
+        items: [
+          { id: "gtsn-1", nameFr: "Gunkan Poisson Blanc (2PCS)", nameAr: "غونكان سمك أبيض (قطعتان)", descFr: "2 bouchées de riz entourées de nori, tartare de poisson blanc", descAr: "قطعتان من الأرز والنوري مع تارتار السمك الأبيض", piecesFr: "2 pcs", piecesAr: "2 قطع", price: 35, tags: [] },
+          { id: "gtsn-2", nameFr: "Gunkan Thon (2PCS)", nameAr: "غونكان تونة (قطعتان)", descFr: "2 bouchées de riz entourées de nori, tartare de thon frais", descAr: "قطعتان من الأرز والنوري مع تارتار التونة الطازجة", piecesFr: "2 pcs", piecesAr: "2 قطع", price: 40, tags: [] },
+          { id: "gtsn-3", nameFr: "Gunkan Saumon (2PCS)", nameAr: "غونكان سلمون (قطعتان)", descFr: "2 bouchées de riz entourées de nori, tartare de saumon frais", descAr: "قطعتان من الأرز والنوري مع تارتار السلمون الطازج", piecesFr: "2 pcs", piecesAr: "2 قطع", price: 45, tags: [] },
+          { id: "gtsn-4", nameFr: "Gunkan Crabe (2PCS)", nameAr: "غونكان سلطعون (قطعتان)", descFr: "2 bouchées de riz entourées de nori, chair de crabe et tobiko", descAr: "قطعتان من الأرز والنوري مع لحم السلطعون وتوبيكو", piecesFr: "2 pcs", piecesAr: "2 قطع", price: 45, tags: ["cooked"] },
+          { id: "gtsn-5", nameFr: "Temaki Crevette (Cornet)", nameAr: "تيماكي قمرون (كورنيه)", descFr: "Cornet d'algue nori croustillante garni de riz, crevette et avocat", descAr: "كورنيه ورق النوري مقرمش محشو بالأرز والقمرون والأفوكادو", piecesFr: "1 cornet", piecesAr: "1 قطعة", price: 45, tags: ["cooked"] },
+          { id: "gtsn-6", nameFr: "Temaki Thon (Cornet)", nameAr: "تيماكي تونة (كورنيه)", descFr: "Cornet d'algue nori garni de riz, thon frais et avocat", descAr: "كورنيه ورق النوري محشو بالأرز والتونة الطازجة والأفوكادو", piecesFr: "1 cornet", piecesAr: "1 قطعة", price: 45, tags: [] },
+          { id: "gtsn-7", nameFr: "Temaki Saumon (Cornet)", nameAr: "تيماكي سلمون (كورنيه)", descFr: "Cornet d'algue nori garni de riz, saumon frais et avocat", descAr: "كورنيه ورق النوري محشو بالأرز والسلمون الطازج والأفوكادو", piecesFr: "1 cornet", piecesAr: "1 قطعة", price: 50, tags: [] },
+          { id: "gtsn-8", nameFr: "Temaki Crabe (Cornet)", nameAr: "تيماكي سلطعون (كورنيه)", descFr: "Cornet d'algue nori garni de riz, chair de crabe et avocat", descAr: "كورنيه ورق النوري محشو بالأرز ولحم السلطعون والأفوكادو", piecesFr: "1 cornet", piecesAr: "1 قطعة", price: 50, tags: ["cooked"] },
+          { id: "gtsn-9", nameFr: "Temaki Mixte (Cornet)", nameAr: "تيماكي ميكست (كورنيه)", descFr: "Cornet d'algue nori garni de saumon, thon, crevette et avocat", descAr: "كورنيه ورق النوري محشو بالسلمون والتونة والقمرون والأفوكادو", piecesFr: "1 cornet", piecesAr: "1 قطعة", price: 50, tags: [] },
+          { id: "gtsn-10", nameFr: "Sashimi Poisson Blanc (4PCS)", nameAr: "ساشيمي سمك أبيض (4 قطع)", descFr: "4 tranches fines de poisson blanc frais", descAr: "4 شرائح رقيقة من السمك الأبيض الطازج", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 35, tags: [] },
+          { id: "gtsn-11", nameFr: "Sashimi Thon (4PCS)", nameAr: "ساشيمي تونة (4 قطع)", descFr: "4 tranches épaisses de thon rouge frais", descAr: "4 شرائح سميكة من التونة الحمراء الطازجة", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 45, tags: [] },
+          { id: "gtsn-12", nameFr: "Sashimi Saumon (4PCS)", nameAr: "ساشيمي سلمون (4 قطع)", descFr: "4 tranches fondantes de saumon frais", descAr: "4 شرائح طرية من السلمون الطازج", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 50, tags: ["bestseller"] },
+          { id: "gtsn-13", nameFr: "Sashimi Saumon à l'aneth (4PCS)", nameAr: "ساشيمي سلمون بالشبت (4 قطع)", descFr: "4 tranches de saumon mariné à l'aneth frais", descAr: "4 شرائح سلمون متبل بالشبت الطازج", piecesFr: "4 pcs", piecesAr: "4 قطع", price: 50, tags: [] },
+          { id: "gtsn-14", nameFr: "Nigiris Poisson Blanc (2PCS)", nameAr: "نيغيري سمك أبيض (قطعتان)", descFr: "2 quenelles de riz surmontées de poisson blanc frais", descAr: "قطعتان من الأرز مع شريحة سمك أبيض طازج", piecesFr: "2 pcs", piecesAr: "2 قطع", price: 25, tags: [] },
+          { id: "gtsn-15", nameFr: "Nigiris Crevette (2PCS)", nameAr: "نيغيري قمرون (قطعتان)", descFr: "2 quenelles de riz surmontées de crevette papillon", descAr: "قطعتان من الأرز مع قمرون مطبوخ", piecesFr: "2 pcs", piecesAr: "2 قطع", price: 25, tags: ["cooked"] },
+          { id: "gtsn-16", nameFr: "Nigiris Saumon (2PCS)", nameAr: "نيغيري سلمون (قطعتان)", descFr: "2 quenelles de riz surmontées de saumon frais", descAr: "قطعتان من الأرز مع سلمون طازج", piecesFr: "2 pcs", piecesAr: "2 قطع", price: 30, tags: ["bestseller"] },
+          { id: "gtsn-17", nameFr: "Nigiris Thon (2PCS)", nameAr: "نيغيري تونة (قطعتان)", descFr: "2 quenelles de riz surmontées de thon rouge frais", descAr: "قطعتان من الأرز مع تونة حمراء طازجة", piecesFr: "2 pcs", piecesAr: "2 قطع", price: 30, tags: [] },
+          { id: "gtsn-18", nameFr: "Nigiris Anguille (2PCS)", nameAr: "نيغيري أنقليس (قطعتان)", descFr: "2 quenelles de riz surmontées d'anguille grillée caramélisée", descAr: "قطعتان من الأرز مع أنقليس مشوي مكرمل", piecesFr: "2 pcs", piecesAr: "2 قطع", price: 45, tags: ["cooked"] },
+          { id: "gtsn-19", nameFr: "Nigiris St Jacques (2PCS)", nameAr: "نيغيري سان جاك (قطعتان)", descFr: "2 quenelles de riz surmontées de noix de Saint-Jacques", descAr: "قطعتان من الأرز مع محار سان جاك", piecesFr: "2 pcs", piecesAr: "2 قطع", price: 45, tags: [] }
+        ]
+      },
+      {
+        id: "cat-assort-mini",
+        icon: "🍱",
+        artType: "box",
+        nameFr: "Les Assortiments Mini (-10 DH)",
+        nameAr: "تشكيلات ميني (تخفيض 10 درهم)",
+        subtitleFr: "Plateaux individuels variés avec remise immédiate de -10 DH",
+        subtitleAr: "بوكسات فردية متنوعة بتخفيض فوري 10 درهم",
+        items: [
+          { id: "mini-b", nameFr: "Mini Special B 16PCS", nameAr: "ميني سبيسيال B 16 قطعة", descFr: "4 Tiger, 4 Oslo roll, 8 Maki saumon cheese", descAr: "4 تايغر، 4 أوسلو رول، 8 ماكي سلمون بالجبن", piecesFr: "16 pcs", piecesAr: "16 قطعة", price: 105, tags: [] },
+          { id: "mini-c", nameFr: "Mini Special C 20PCS", nameAr: "ميني سبيسيال C 20 قطعة", descFr: "4 Philadelphia, 4 Massago, 4 RLX Crevettes, 8 Maki Saumon Avocat", descAr: "4 فيلادلفيا، 4 ماساغو، 4 رول قمرون، 8 ماكي سلمون أفوكادو", piecesFr: "20 pcs", piecesAr: "20 قطعة", price: 110, tags: ["bestseller"] },
+          { id: "mini-d", nameFr: "Mini Special D 17PCS", nameAr: "ميني سبيسيال D 17 قطعة", descFr: "5 Mango Tango, 4 RLX Saumon, 8 Pizza Saumon", descAr: "5 مانجو تانغو، 4 رول سلمون، 8 بيتزا سلمون", piecesFr: "17 pcs", piecesAr: "17 قطعة", price: 120, tags: ["crunchy"] },
+          { id: "mini-e", nameFr: "Mini Classic E 21PCS", nameAr: "ميني كلاسيك E 21 قطعة", descFr: "5 Crunchy, 4 Classic saumon, 4 Massago, 4 Red, 2 Nigiri saumon, 2 Nigiri Thon", descAr: "5 كرانشي، 4 كلاسيك سلمون، 4 ماساغو، 4 ريد، 2 نيغيري سلمون، 2 نيغيري تونة", piecesFr: "21 pcs", piecesAr: "21 قطعة", price: 135, tags: ["bestseller"], badgeFr: "Top Vente ⭐", badgeAr: "الأكثر مبيعاً ⭐" },
+          { id: "mini-f", nameFr: "Mini Classic F 21PCS", nameAr: "ميني كلاسيك F 21 قطعة", descFr: "8 Pizza saumon, 5 Crunchy, 4 Eby fry, 4 Tobiko", descAr: "8 بيتزا سلمون، 5 كرانشي، 4 إيبي فراي، 4 توبيكو", piecesFr: "21 pcs", piecesAr: "21 قطعة", price: 135, tags: ["crunchy"] },
+          { id: "mini-g", nameFr: "Mini Classic G 20PCS", nameAr: "ميني كلاسيك G 20 قطعة", descFr: "4 Sashimi, 8 Maki saumon, 4 Classic saumon, 4 Nigiri saumon", descAr: "4 ساشيمي، 8 ماكي سلمون، 4 كلاسيك سلمون، 4 نيغيري سلمون", piecesFr: "20 pcs", piecesAr: "20 قطعة", price: 135, tags: [] },
+          { id: "mini-h", nameFr: "Mini Classic H 18PCS", nameAr: "ميني كلاسيك H 18 قطعة", descFr: "4 Tobiko, 8 Maki Crevettes, 8 Pizza Saumon", descAr: "4 توبيكو، 8 ماكي قمرون، 8 بيتزا سلمون", piecesFr: "18 pcs", piecesAr: "18 قطعة", price: 100, tags: [] }
+        ]
+      },
+      {
+        id: "cat-assort-medium",
+        icon: "🎁",
+        artType: "box",
+        nameFr: "Les Assortiments Medium (-15 DH)",
+        nameAr: "تشكيلات ميديوم (تخفيض 15 درهم)",
+        subtitleFr: "Plateaux à partager de 24 à 38 pièces avec remise de -15 DH",
+        subtitleAr: "بوكسات للمشاركة من 24 إلى 38 قطعة بتخفيض 15 درهم",
+        items: [
+          { id: "med-a", nameFr: "Medium Special A 26PCS", nameAr: "ميديوم سبيسيال A 26 قطعة", descFr: "4 Tiger, 4 Dragon, 4 Oslo, 4 Philadelphia, 5 Crunchy, 5 Eby Flash", descAr: "4 تايغر، 4 دراغون، 4 أوسلو، 4 فيلادلفيا، 5 كرانشي، 5 إيبي فلاش", piecesFr: "26 pcs", piecesAr: "26 قطعة", price: 215, tags: ["bestseller"] },
+          { id: "med-b", nameFr: "Medium Special B 24PCS", nameAr: "ميديوم سبيسيال B 24 قطعة", descFr: "4 Nigiri Saumon, 2 Nigiri Thon, 2 Nigiri Crevettes, 4 RLX Saumon, 4 Tobiko, 4 Tiger, 4 Oslo", descAr: "4 نيغيري سلمون، 2 تونة، 2 قمرون، 4 رول سلمون، 4 توبيكو، 4 تايغر، 4 أوسلو", piecesFr: "24 pcs", piecesAr: "24 قطعة", price: 215, tags: [] },
+          { id: "med-c", nameFr: "Medium Special C 28PCS", nameAr: "ميديوم سبيسيال C 28 قطعة", descFr: "8 Pizza saumon, 5 Mango Tango, 5 Fresh, 5 Tasty, 5 Supreme", descAr: "8 بيتزا سلمون، 5 مانجو تانغو، 5 فريش، 5 تيستي، 5 سوبريم", piecesFr: "28 pcs", piecesAr: "28 قطعة", price: 280, tags: ["bestseller"] },
+          { id: "med-d", nameFr: "Medium Special D 28PCS", nameAr: "ميديوم سبيسيال D 28 قطعة", descFr: "4 RLX Saumon, 4 RLX Crevettes, 4 Tiger, 4 Norvegian, 4 Ocean Bleu, 8 Pizza saumon", descAr: "4 رول سلمون، 4 قمرون، 4 تايغر، 4 نورفيجيان، 4 أوسيان بلو، 8 بيتزا سلمون", piecesFr: "28 pcs", piecesAr: "28 قطعة", price: 230, tags: [] },
+          { id: "med-e", nameFr: "Medium Classic E 29PCS", nameAr: "ميديوم كلاسيك E 29 قطعة", descFr: "8 Pizza Saumon, 5 Crunchy, 4 Eby Fry, 4 Tobiko, 4 Classic saumon, 4 Classic thon", descAr: "8 بيتزا سلمون، 5 كرانشي، 4 إيبي فراي، 4 توبيكو، 4 كلاسيك سلمون، 4 تونة", piecesFr: "29 pcs", piecesAr: "29 قطعة", price: 200, tags: [] },
+          { id: "med-f", nameFr: "Medium Classic F 38PCS", nameAr: "ميديوم كلاسيك F 38 قطعة", descFr: "8 Pizza Thon, 5 Crunchy, 5 Eby Flash, 4 Calamari, 4 Kamikaze, 4 Classic saumon, 8 Maki Crevettes", descAr: "8 بيتزا تونة، 5 كرانشي، 5 إيبي فلاش، 4 كلمار، 4 كاميكازي، 4 كلاسيك سلمون، 8 ماكي قمرون", piecesFr: "38 pcs", piecesAr: "38 قطعة", price: 230, tags: [] },
+          { id: "med-g", nameFr: "Medium Classic G 36PCS", nameAr: "ميديوم كلاسيك G 36 قطعة", descFr: "8 Pizza Saumon, 8 Maki Saumon, 4 Eby Fry, 4 Classic saumon, 4 Massago, 4 Classic thon, 4 Tobiko", descAr: "8 بيتزا سلمون، 8 ماكي سلمون، 4 إيبي فراي، 4 كلاسيك سلمون، 4 ماساغو، 4 تونة، 4 توبيكو", piecesFr: "36 pcs", piecesAr: "36 قطعة", price: 220, tags: [] },
+          { id: "med-h", nameFr: "Medium Classic H 32PCS", nameAr: "ميديوم كلاسيك H 32 قطعة", descFr: "4 Sashimi saumon, 4 Classic Saumon, 4 Classic surimi, 4 Eby Fry, 4 Tobiko, 4 Massago, 2 Nigiri Saumon, 2 Nigiri Thon, 2 Nigiri Crevette, 2 Gunkan Saumon", descAr: "4 ساشيمي سلمون، 4 كلاسيك سلمون، 4 سوريمي، 4 إيبي فراي، 4 توبيكو، 4 ماساغو، 6 نيغيري، 2 غونكان", piecesFr: "32 pcs", piecesAr: "32 قطعة", price: 280, tags: [] }
+        ]
+      },
+      {
+        id: "cat-assort-large",
+        icon: "👑",
+        artType: "box",
+        nameFr: "Les Assortiments Large (-20 DH)",
+        nameAr: "تشكيلات لارج (تخفيض 20 درهم)",
+        subtitleFr: "Grands plateaux prestige de 38 à 48 pièces avec remise de -20 DH",
+        subtitleAr: "بوكسات عائلية فاخرة من 38 إلى 48 قطعة بتخفيض 20 درهم",
+        items: [
+          { id: "lrg-a", nameFr: "Large Special A 48PCS", nameAr: "لارج سبيسيال A 48 قطعة", descFr: "6 Nigiri Saumon, 4 Eby Fry, 4 Tiger, 5 Mango Tango, 5 Fresh, 4 Ocean Bleu, 4 Maki Crevettes, 4 Tobiko, 4 Maki Thon, 8 Pizza Rainbow", descAr: "6 نيغيري سلمون، 4 إيبي فراي، 4 تايغر، 5 مانجو تانغو، 5 فريش، 4 أوسيان بلو، 4 ماكي قمرون، 4 توبيكو، 4 ماكي تونة، 8 بيتزا رينبو", piecesFr: "48 pcs", piecesAr: "48 قطعة", price: 360, tags: ["bestseller"], badgeFr: "Prestige 👑", badgeAr: "برستيج 👑" },
+          { id: "lrg-b", nameFr: "Large Special B 45PCS", nameAr: "لارج سبيسيال B 45 قطعة", descFr: "4 Rlx Saumon, 4 Rlx Crevettes, 4 Rlx Thon, 4 Tobiko, 4 Tiger, 4 Philadelphia, 4 Oslo, 8 Pizza Saumon, 5 Crunchy, 4 Maki Saumon", descAr: "4 رول سلمون، 4 قمرون، 4 تونة، 4 توبيكو، 4 تايغر، 4 فيلادلفيا، 4 أوسلو، 8 بيتزا سلمون، 5 كرانشي، 4 ماكي سلمون", piecesFr: "45 pcs", piecesAr: "45 قطعة", price: 355, tags: [] },
+          { id: "lrg-c", nameFr: "Large Classic C 44PCS", nameAr: "لارج كلاسيك C 44 قطعة", descFr: "4 Sashimi Saumon, 4 Sashimi Thon, 4 Tobiko, 4 Kamikaze, 4 Eby Fry, 4 Massago, 8 Pizza Thon, 8 RLX Saumon, 4 Classic Thon", descAr: "4 ساشيمي سلمون، 4 ساشيمي تونة، 4 توبيكو، 4 كاميكازي، 4 إيبي فراي، 4 ماساغو، 8 بيتزا تونة، 8 رول سلمون، 4 كلاسيك تونة", piecesFr: "44 pcs", piecesAr: "44 قطعة", price: 340, tags: [] },
+          { id: "lrg-d", nameFr: "Large Classic D 38PCS", nameAr: "لارج كلاسيك D 38 قطعة", descFr: "5 Crunchy, 5 Eby Flash, 4 Classic Saumon, 4 Classic Thon, 4 Massago, 4 Eby Fry, 4 Tobiko, 8 Pizza Saumon", descAr: "5 كرانشي، 5 إيبي فلاش، 4 كلاسيك سلمون، 4 كلاسيك تونة، 4 ماساغو، 4 إيبي فراي، 4 توبيكو، 8 بيتزا سلمون", piecesFr: "38 pcs", piecesAr: "38 قطعة", price: 265, tags: [] }
+        ]
+      },
+      {
+        id: "cat-sushi-party",
+        icon: "⛵",
+        artType: "boat",
+        nameFr: "Sushi Party (Plateaux & Bateaux)",
+        nameAr: "سوشي بارتي (قوارب الاحتفالات)",
+        subtitleFr: "Bateaux spectaculaires pour soirées, familles et réceptions",
+        subtitleAr: "قوارب سوشي فاخرة للعائلات والمناسبات الخاصة",
+        items: [
+          { id: "party-1", nameFr: "Sushi Party Small 56 Pièces", nameAr: "سوشي بارتي سمول 56 قطعة", descFr: "8pcs Mango Tango, 8pcs Nordique, 8pcs Rlx Saumon, 8pcs Tobiko, 8pcs Eby Fry, 8pcs Dragon, 8pcs Norvégien (Saumon Fumé, Saumon, Avocat)", descAr: "8 مانجو تانغو، 8 نوردييك، 8 رول سلمون، 8 توبيكو، 8 إيبي فراي، 8 دراغون، 8 نورفيجيان", piecesFr: "56 pcs", piecesAr: "56 قطعة", price: 520, tags: ["bestseller"] },
+          { id: "party-2", nameFr: "Sushi Party Medium 70 Pièces", nameAr: "سوشي بارتي ميديوم 70 قطعة", descFr: "8pcs RLX Printemps Saumon, 8pcs RLX Crevettes, 8pcs RLX Crab, 4pcs Tobiko, 4pcs Oslo, 4pcs Tiger, 4pcs Dragon, 4pcs Philadelphia, 5pcs Mango Tango, 4pcs Norvegian, 4pcs Classic Surimi, 4pcs California Sesame, 4pcs Eby Fry, 4pcs Massago, 5pcs Sashimi Saumon", descAr: "قارب 70 قطعة متنوعة من رولز الربيع، سبيسيال رولز، كاليفورنيا وساشيمي السلمون", piecesFr: "70 pcs", piecesAr: "70 قطعة", price: 720, tags: ["bestseller"], badgeFr: "Bateau ⛵", badgeAr: "قارب ⛵" },
+          { id: "party-3", nameFr: "Sushi Party Large 125 Pièces", nameAr: "سوشي بارتي لارج 125 قطعة", descFr: "8pcs RLX Saumon, 8pcs RLX Crevettes, 8pcs RLX Crab, 8pcs Tobiko, 8pcs Oslo, 8pcs Tiger, 8pcs Dragon, 8pcs Philadelphia, 8pcs Mango Tango, 8pcs Norvegian, 8pcs Classic Surimi, 8pcs California Sesame, 8pcs Eby Fry, 8pcs Massago, 10pcs Sashimi Saumon", descAr: "قارب ملكي ضخم من 125 قطعة من أرقى أنواع السوشي والساشيمي", piecesFr: "125 pcs", piecesAr: "125 قطعة", price: 1170, tags: ["bestseller"], badgeFr: "Royal 125 👑", badgeAr: "ملكي 125 👑" }
+        ]
+      },
+      {
+        id: "cat-bentos",
+        icon: "🥡",
+        artType: "bento",
+        nameFr: "Les Bentos Complets",
+        nameAr: "بوكسات البينتو المتكاملة",
+        subtitleFr: "Coffrets repas complets alliant sushis, plats chauds, nouilles ou salades",
+        subtitleAr: "وجبات متكاملة تجمع بين السوشي والأطباق الساخنة والنودلز أو السلطة",
+        items: [
+          { id: "bento-a", nameFr: "Bento A", nameAr: "بينتو A", descFr: "Eby Fry, 6 pcs RLX Saumon, Fromage pané, Poulet teriyaki", descAr: "إيبي فراي، 6 قطع رول سلمون، جبن مقلي، دجاج تيرياكي", piecesFr: "Coffret", piecesAr: "وجبة كاملة", price: 130, tags: ["bestseller"] },
+          { id: "bento-b", nameFr: "Bento B", nameAr: "بينتو B", descFr: "Salade, 6 pcs Tobiko, Fromage pané, Poulet épicé", descAr: "سلطة، 6 قطع توبيكو، جبن مقلي، دجاج حار", piecesFr: "Coffret", piecesAr: "وجبة كاملة", price: 140, tags: [] },
+          { id: "bento-c", nameFr: "Bento C", nameAr: "بينتو C", descFr: "6 pcs RLX Crevette, Saumon aigre doux, Poulet pané, Nouilles", descAr: "6 قطع رول قمرون، سلمون حلو وحامض، دجاج باني، نودلز", piecesFr: "Coffret", piecesAr: "وجبة كاملة", price: 150, tags: [] },
+          { id: "bento-d", nameFr: "Bento D", nameAr: "بينتو D", descFr: "6 pcs Eby Fry, Saumon teriyaki, 3 pcs Nems de poulet, Nouilles", descAr: "6 قطع إيبي فراي، سلمون تيرياكي، 3 نيم دجاج، نودلز", piecesFr: "Coffret", piecesAr: "وجبة كاملة", price: 140, tags: ["cooked"] },
+          { id: "bento-e", nameFr: "Bento E", nameAr: "بينتو E", descFr: "6 pcs Roll, Saumon teriyaki, Crevette panée, Calamar aigre doux", descAr: "6 قطع رول، سلمون تيرياكي، قمرون باني، كلمار حلو وحامض", piecesFr: "Coffret", piecesAr: "وجبة كاملة", price: 160, tags: ["cooked"] },
+          { id: "bento-f", nameFr: "Bento F", nameAr: "بينتو F", descFr: "Salade, 6 pcs Crunchy, Nouilles, 3 pcs Croquettes saumon", descAr: "سلطة، 6 قطع كرانشي، نودلز، 3 كروكيت سلمون", piecesFr: "Coffret", piecesAr: "وجبة كاملة", price: 125, tags: ["cooked", "crunchy"] },
+          { id: "bento-g", nameFr: "Bento G", nameAr: "بينتو G", descFr: "Salade, 6 pcs Crunchy, Fromage pané, Poulet frit", descAr: "سلطة، 6 قطع كرانشي، جبن مقلي، دجاج مقلي", piecesFr: "Coffret", piecesAr: "وجبة كاملة", price: 125, tags: ["cooked", "crunchy", "bestseller"] },
+          { id: "bento-h", nameFr: "Bento H", nameAr: "بينتو H", descFr: "6 pcs Sushi roll, Poulet teriyaki, Fromage pané, Boeuf teriyaki", descAr: "6 قطع سوشي رول، دجاج تيرياكي، جبن مقلي، لحم بقري تيرياكي", piecesFr: "Coffret", piecesAr: "وجبة كاملة", price: 155, tags: ["cooked"] }
+        ]
+      },
+      {
+        id: "cat-salades",
+        icon: "🥗",
+        artType: "salad",
+        nameFr: "Les Salades Fraîcheur",
+        nameAr: "السلطات الطازجة",
+        subtitleFr: "Salades composées asiatiques, marines et exotiques",
+        subtitleAr: "سلطات آسيوية وبحرية طازجة ومقرمشة",
+        items: [
+          { id: "sal-1", nameFr: "Kani Salade", nameAr: "سلطة كاني", descFr: "Chair de Crabe, Surimi, Avocat, Laitue, Concombre", descAr: "لحم السلطعون، سوريمي، أفوكادو، خس، خيار", piecesFr: "Salade", piecesAr: "سلطة", price: 70, tags: ["cooked", "bestseller"] },
+          { id: "sal-2", nameFr: "Umi Salade", nameAr: "سلطة أومي", descFr: "Crevettes, Calamars, Saumon, Concombre, Avocat, Salade, Surimi", descAr: "قمرون، كلمار، سلمون، خيار، أفوكادو، سلطة، سوريمي", piecesFr: "Salade", piecesAr: "سلطة", price: 75, tags: [] },
+          { id: "sal-3", nameFr: "Salade Thai Boeuf", nameAr: "سلطة تاي باللحم البقري", descFr: "Boeuf, Concombre, Choux, Carottes, Oignons, Coriandre, Menthe", descAr: "لحم بقري، خيار، ملفوف، جزر، بصل، كزبرة، نعناع", piecesFr: "Salade", piecesAr: "سلطة", price: 60, tags: ["cooked"] },
+          { id: "sal-4", nameFr: "IKA Salade", nameAr: "سلطة إيكا (كلمار)", descFr: "Concombre, Laitue, Calamars sautés", descAr: "خيار، خس، كلمار", piecesFr: "Salade", piecesAr: "سلطة", price: 65, tags: ["cooked"] },
+          { id: "sal-5", nameFr: "Salade Thai Crevettes", nameAr: "سلطة تاي بالقمرون", descFr: "Crevettes, Concombre, Choux, Carottes, Oignons, Coriandre, Menthe", descAr: "قمرون، خيار، ملفوف، جزر، بصل، كزبرة، نعناع", piecesFr: "Salade", piecesAr: "سلطة", price: 65, tags: ["cooked"] },
+          { id: "sal-6", nameFr: "Salade Exotique", nameAr: "سلطة إكزوتيك", descFr: "Crevettes, Mangue, Choux, Noix, Carottes, Ananas, Laitue", descAr: "قمرون، مانجو، ملفوف، جوز، جزر، أناناس، خس", piecesFr: "Salade", piecesAr: "سلطة", price: 75, tags: ["cooked", "bestseller"] },
+          { id: "sal-7", nameFr: "Salade d'Algues & Choux", nameAr: "سلطة الأعشاب البحرية والملفوف", descFr: "Laitue, Concombre, Algues wakamé sésame", descAr: "خس، خيار، أعشاب الواكامي بالسمسم", piecesFr: "Salade", piecesAr: "سلطة", price: 55, tags: ["cooked"] },
+          { id: "sal-8", nameFr: "Shaké Salade", nameAr: "سلطة شاكي (سلمون)", descFr: "Saumon Mariné, Avocat, Laitue, Concombre", descAr: "سلمون متبل، أفوكادو، خس، خيار", piecesFr: "Salade", piecesAr: "سلطة", price: 75, tags: [] },
+          { id: "sal-9", nameFr: "Salade Volcano", nameAr: "سلطة فولكانو", descFr: "Saumon croustillant, Maki, Concombre, Avocat, Laitue, Choux", descAr: "سلمون مقرمش، ماكي، خيار، أفوكادو، خس، ملفوف", piecesFr: "Salade", piecesAr: "سلطة", price: 65, tags: ["crunchy"] },
+          { id: "sal-10", nameFr: "Salade Thon Avocat", nameAr: "سلطة تونة وأفوكادو", descFr: "Thon, Concombre, Avocat, Laitue", descAr: "تونة، خيار، أفوكادو، خس", piecesFr: "Salade", piecesAr: "سلطة", price: 65, tags: [] }
+        ]
+      },
+      {
+        id: "cat-soupes-tataki",
+        icon: "🍲",
+        artType: "soup",
+        nameFr: "Soupes / Tartares / Carpaccios / Tataki",
+        nameAr: "شوربات / تارتار / كارباتشيو / تاتاكي",
+        subtitleFr: "Entrées chaudes parfumées et découpes fines crues ou mi-cuites",
+        subtitleAr: "شوربات ساخنة وشرائح أسماك رقيقة متبلة",
+        items: [
+          { id: "stt-1", nameFr: "Soupe Miso / Épicée", nameAr: "شوربة ميسو / حارة", descFr: "Bouillon japonais traditionnel au miso, tofu et algues wakamé", descAr: "مرق ياباني تقليدي بالميسو والتوفو والواكامي", piecesFr: "Bol", piecesAr: "زلافة", price: 30, tags: ["cooked"] },
+          { id: "stt-2", nameFr: "Soupe de Poulet au champignon", nameAr: "شوربة الدجاج بالفطر", descFr: "Bouillon parfumé au poulet tendre et champignons asiatiques", descAr: "شوربة ساخنة بالدجاج الطري والفطر الآسيوي", piecesFr: "Bol", piecesAr: "زلافة", price: 35, tags: ["cooked"] },
+          { id: "stt-3", nameFr: "Soupe de Poisson", nameAr: "شوربة السمك", descFr: "Soupe riche aux morceaux de poisson frais et aromates", descAr: "شوربة غنية بقطع السمك الطازج والأعشاب", piecesFr: "Bol", piecesAr: "زلافة", price: 45, tags: ["cooked"] },
+          { id: "stt-4", nameFr: "Soupe Royale", nameAr: "شوربة رويال", descFr: "Soupe généreuse aux fruits de mer, crevettes, calamars et légumes", descAr: "شوربة ملكية بفواكه البحر والقمرون والكلمار والخضار", piecesFr: "Bol", piecesAr: "زلافة", price: 50, tags: ["cooked", "bestseller"] },
+          { id: "stt-5", nameFr: "Soupe Thaï aux Crevettes Citronnelle", nameAr: "شوربة تاي بالقمرون وعشب الليمون", descFr: "Soupe Tom Yum parfumée à la citronnelle et crevettes fraîches", descAr: "شوربة توم يوم التايلاندية بعشب الليمون والقمرون", piecesFr: "Bol", piecesAr: "زلافة", price: 50, tags: ["cooked"] },
+          { id: "stt-6", nameFr: "Tartare de Poisson Blanc", nameAr: "تارتار السمك الأبيض", descFr: "Dés de poisson blanc frais assaisonnés, avocat et ciboulette", descAr: "مكعبات سمك أبيض طازج متبل مع الأفوكادو", piecesFr: "Assiette", piecesAr: "طبق", price: 65, tags: [] },
+          { id: "stt-7", nameFr: "Tartare de Thon", nameAr: "تارتار التونة", descFr: "Thon rouge frais finement coupé, avocat, sésame et sauce maison", descAr: "تونة حمراء طازجة مقطعة بدقة مع الأفوكادو والسمسم", piecesFr: "Assiette", piecesAr: "طبق", price: 75, tags: [] },
+          { id: "stt-8", nameFr: "Tartare de Saumon", nameAr: "تارتار السلمون", descFr: "Saumon frais coupé au couteau, avocat fondant, tobiko et sauce chef", descAr: "سلمون طازج مقطع بالسكين مع الأفوكادو وتوبيكو", piecesFr: "Assiette", piecesAr: "طبق", price: 85, tags: ["bestseller"] },
+          { id: "stt-9", nameFr: "Carpaccio de Poisson Blanc", nameAr: "كارباتشيو السمك الأبيض", descFr: "Fines tranches de poisson blanc marinées aux agrumes et huile de sésame", descAr: "شرائح رقيقة من السمك الأبيض متبلة بالحمضيات وزيت السمسم", piecesFr: "Assiette", piecesAr: "طبق", price: 65, tags: [] },
+          { id: "stt-10", nameFr: "Carpaccio de Saumon", nameAr: "كارباتشيو السلمون", descFr: "Fines tranches de saumon frais, citron vert et ciboulette", descAr: "شرائح رقيقة من السلمون الطازج مع الليمون", piecesFr: "Assiette", piecesAr: "طبق", price: 85, tags: [] },
+          { id: "stt-11", nameFr: "Carpaccio de St-Jacques", nameAr: "كارباتشيو سان جاك", descFr: "Fines tranches de noix de Saint-Jacques fraîches marinées", descAr: "شرائح رقيقة من محار سان جاك الطازج المتبل", piecesFr: "Assiette", piecesAr: "طبق", price: 85, tags: [] },
+          { id: "stt-12", nameFr: "Carpaccio de Thon", nameAr: "كارباتشيو التونة", descFr: "Fines tranches de thon rouge frais marinées", descAr: "شرائح رقيقة من التونة الحمراء الطازجة المتبلة", piecesFr: "Assiette", piecesAr: "طبق", price: 85, tags: [] },
+          { id: "stt-13", nameFr: "Duo Tataki (10PCS)", nameAr: "ديو تاتاكي (10 قطع)", descFr: "5 pièces Tataki Saumon + 5 pièces Tataki Thon mi-cuits snackés", descAr: "5 قطع تاتاكي سلمون + 5 قطع تاتاكي تونة محمرة قليلاً", piecesFr: "10 pcs", piecesAr: "10 قطع", price: 85, tags: ["bestseller"] },
+          { id: "stt-14", nameFr: "Tataki de Thon (10PCS)", nameAr: "تاتاكي التونة (10 قطع)", descFr: "10 tranches de thon rouge snackées au sésame, sauce ponzu", descAr: "10 شرائح تونة حمراء محمرة بالسمسم وصلصة بونزو", piecesFr: "10 pcs", piecesAr: "10 قطع", price: 85, tags: [] },
+          { id: "stt-15", nameFr: "Tataki de Saumon (10PCS)", nameAr: "تاتاكي السلمون (10 قطع)", descFr: "10 tranches de saumon frais snackées, sésame et sauce chef", descAr: "10 شرائح سلمون محمرة بالسمسم وصلصة الشيف", piecesFr: "10 pcs", piecesAr: "10 قطع", price: 90, tags: [] },
+          { id: "stt-16", nameFr: "Tataki de Saumon à l'aneth (10PCS)", nameAr: "تاتاكي السلمون بالشبت (10 قطع)", descFr: "10 tranches de saumon snackées parfumées à l'aneth frais", descAr: "10 شرائح سلمون محمرة بنكهة الشبت الطازج", piecesFr: "10 pcs", piecesAr: "10 قطع", price: 90, tags: [] }
+        ]
+      },
+      {
+        id: "cat-desserts-boissons",
+        icon: "🍹",
+        artType: "drink",
+        nameFr: "Desserts & Boissons",
+        nameAr: "الحلويات والمشروبات",
+        subtitleFr: "Douceurs maison, cocktails de fruits frais, thés japonais et rafraîchissements",
+        subtitleAr: "حلويات منزلية، كوكتيلات الفواكه الطازجة، شاي ياباني ومشروبات منعشة",
+        items: [
+          { id: "db-1", nameFr: "Banoffee Pie", nameAr: "بانوفي باي", descFr: "Tarte gourmande banane, caramel fondant et crème fouettée", descAr: "تارت الموز والكراميل والكريمة المخفوقة", piecesFr: "Dessert", piecesAr: "تحلية", price: 25, tags: ["cooked"] },
+          { id: "db-2", nameFr: "Fondant au Chocolat", nameAr: "فوندون الشوكولاتة", descFr: "Gâteau au chocolat noir au coeur coulant", descAr: "كيك الشوكولاتة الداكنة بقلب سائل", piecesFr: "Dessert", piecesAr: "تحلية", price: 45, tags: ["cooked", "bestseller"] },
+          { id: "db-3", nameFr: "CheeseCake Oreo", nameAr: "تشيز كيك أوريو", descFr: "Cheesecake onctueux aux éclats de biscuits Oreo", descAr: "تشيز كيك كريمي بقطع بسكويت أوريو", piecesFr: "Dessert", piecesAr: "تحلية", price: 40, tags: ["cooked"] },
+          { id: "db-4", nameFr: "Fruits Natures", nameAr: "فواكه طازجة", descFr: "Assiette de fruits frais de saison découpés", descAr: "طبق فواكه موسمية طازجة مقطعة", piecesFr: "Dessert", piecesAr: "تحلية", price: 30, tags: ["cooked"] },
+          { id: "db-5", nameFr: "Tiramisu", nameAr: "تيراميسو", descFr: "Tiramisu maison crémeux au café et cacao", descAr: "تيراميسو منزلي كريمي بالقهوة والكاكاو", piecesFr: "Dessert", piecesAr: "تحلية", price: 40, tags: ["cooked"] },
+          { id: "db-6", nameFr: "Eau Minérale", nameAr: "ماء معدني", descFr: "Bouteille d'eau minérale fraîche", descAr: "قنينة ماء معدني بارد", piecesFr: "Bouteille", piecesAr: "قنينة", price: 12, tags: ["cooked"] },
+          { id: "db-7", nameFr: "Oulmès", nameAr: "والماس", descFr: "Eau minérale gazeuse Oulmès", descAr: "ماء معدني غازي والماس", piecesFr: "Bouteille", piecesAr: "قنينة", price: 12, tags: ["cooked"] },
+          { id: "db-8", nameFr: "Soda", nameAr: "مشروب غازي", descFr: "Canette fraîche au choix (Coca-Cola, Sprite, Fanta...)", descAr: "علبة مشروب غازي بارد حسب الاختيار", piecesFr: "33 cl", piecesAr: "33 سل", price: 15, tags: ["cooked"] },
+          { id: "db-9", nameFr: "Cocktail Hawaïen", nameAr: "كوكتيل هاواي", descFr: "Orange, Ananas, Lychees, Gingembre frais", descAr: "برتقال، أناناس، ليتشي، زنجبيل طازج", piecesFr: "Grand Verre", piecesAr: "كأس كبير", price: 35, tags: ["cooked", "bestseller"] },
+          { id: "db-10", nameFr: "Cocktail Tropical", nameAr: "كوكتيل تروبيكال", descFr: "Citron, Ananas, Litchi, Gingembre", descAr: "ليمون، أناناس، ليتشي، زنجبيل", piecesFr: "Grand Verre", piecesAr: "كأس كبير", price: 35, tags: ["cooked"] },
+          { id: "db-11", nameFr: "Cocktail Detox", nameAr: "كوكتيل ديتوكس", descFr: "Kiwi, Concombre, Citron, Gingembre, Pomme Verte", descAr: "كيوي، خيار، ليمون، زنجبيل، تفاح أخضر", piecesFr: "Grand Verre", piecesAr: "كأس كبير", price: 35, tags: ["cooked"] },
+          { id: "db-12", nameFr: "Cocktail des Îles", nameAr: "كوكتيل الجزر", descFr: "Orange, Ananas, Mangue, Lait de Coco", descAr: "برتقال، أناناس، مانجو، حليب جوز الهند", piecesFr: "Grand Verre", piecesAr: "كأس كبير", price: 40, tags: ["cooked"] },
+          { id: "db-13", nameFr: "Jus d'orange", nameAr: "عصير برتقال طازج", descFr: "Jus d'oranges pressées à la minute", descAr: "عصير برتقال طبيعي معصور طازجاً", piecesFr: "Verre", piecesAr: "كأس", price: 25, tags: ["cooked"] },
+          { id: "db-14", nameFr: "Jus de Citron gingembre", nameAr: "عصير ليمون وزنجبيل", descFr: "Citron frais pressé et gingembre tonique", descAr: "ليمون طازج معصور مع الزنجبيل المنعش", piecesFr: "Verre", piecesAr: "كأس", price: 35, tags: ["cooked"] },
+          { id: "db-15", nameFr: "Café", nameAr: "قهوة", descFr: "Expresso ou café allongé", descAr: "قهوة إسبريسو", piecesFr: "Tasse", piecesAr: "فنجان", price: 15, tags: ["cooked"] },
+          { id: "db-16", nameFr: "Thé vert japonais", nameAr: "شاي أخضر ياباني", descFr: "Thé vert japonais authentique servi chaud", descAr: "شاي أخضر ياباني أصيل يُقدّم ساخناً", piecesFr: "Théière / Tasse", piecesAr: "كوب", price: 25, tags: ["cooked"] },
+          { id: "db-17", nameFr: "Thé Noir", nameAr: "شاي أسود", descFr: "Infusion de thé noir", descAr: "شاي أسود ساخن", piecesFr: "Tasse", piecesAr: "كوب", price: 15, tags: ["cooked"] },
+          { id: "db-18", nameFr: "Thé au Jasmin", nameAr: "شاي بالياسمين", descFr: "Thé parfumé aux fleurs de jasmin", descAr: "شاي معطر بأزهار الياسمين", piecesFr: "Tasse", piecesAr: "كوب", price: 15, tags: ["cooked"] },
+          { id: "db-19", nameFr: "Verveine", nameAr: "لويزة", descFr: "Infusion apaisante de verveine", descAr: "مشروب اللويزة المهدئ", piecesFr: "Tasse", piecesAr: "كوب", price: 15, tags: ["cooked"] }
+        ]
+      }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    let currentLang = "fr";
+    let activeCategoryId = MENU_CATEGORIES[0].id;
+    let activeTagFilter = "all";
+    let searchQuery = "";
+    let isVitrineMode = false;
+    let isAdminLoggedIn = false;
+    let pendingPhotoDishId = null;
+
+    let customDishPhotos = {};
+    let adminDishOverrides = {};
+    let adminCustomDishes = {};
+
+    let cart = [];
+    let soySauceChoice = "Sucrée";
+    let chopsticksCount = 2;
+    let orderMode = "emporter";
+    let deliveryZone = "nador";
+
+    let selectedDish = null;
+    let modalQty = 1;
+
+    // ==================== SAFE INITIALIZATION ====================
+    function initMenuApp() {
+      try {
+        loadSavedState();
+        populateAdminCategorySelects();
+        renderCategoryNav();
+        renderMenu();
+        updateCartUI();
+        setupScrollObserver();
+      } catch (err) {
+        console.error("Initialization error:", err);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initMenuApp);
+    } else {
+      initMenuApp();
+    }
+
+    function loadSavedState() {
+      try {
+        const savedCart = localStorage.getItem("sdn_menu_v4_cart");
+        if (savedCart) cart = JSON.parse(savedCart);
+      } catch (e) { cart = []; }
+
+      try {
+        const savedPhotos = localStorage.getItem("sdn_menu_v4_photos");
+        if (savedPhotos) customDishPhotos = JSON.parse(savedPhotos);
+      } catch (e) { customDishPhotos = {}; }
+
+      try {
+        const savedOverrides = localStorage.getItem("sdn_menu_v4_overrides");
+        if (savedOverrides) adminDishOverrides = JSON.parse(savedOverrides);
+      } catch (e) { adminDishOverrides = {}; }
+
+      try {
+        const savedCustomDishes = localStorage.getItem("sdn_menu_v4_custom_dishes");
+        if (savedCustomDishes) adminCustomDishes = JSON.parse(savedCustomDishes);
+      } catch (e) { adminCustomDishes = {}; }
+
+      try {
+        if (sessionStorage.getItem("sdn_admin_auth_v4") === "true") {
+          setAdminSessionUI(true);
+        }
+      } catch (e) {}
+    }
+
+    function saveCart() {
+      try { localStorage.setItem("sdn_menu_v4_cart", JSON.stringify(cart)); } catch (e) {}
+    }
+
+    function saveCustomPhotos() {
+      try {
+        localStorage.setItem("sdn_menu_v4_photos", JSON.stringify(customDishPhotos));
+      } catch (e) {
+        showToast(currentLang === "ar" ? "ذاكرة المتصفح ممتلئة" : "Mémoire locale pleine");
+      }
+    }
+
+    function saveAdminOverrides() {
+      try { localStorage.setItem("sdn_menu_v4_overrides", JSON.stringify(adminDishOverrides)); } catch (e) {}
+    }
+
+    function saveAdminCustomDishes() {
+      try { localStorage.setItem("sdn_menu_v4_custom_dishes", JSON.stringify(adminCustomDishes)); } catch (e) {}
+    }
+
+    function getMergedDish(rawItem) {
+      const ov = adminDishOverrides[rawItem.id];
+      return ov ? { ...rawItem, ...ov } : rawItem;
+    }
+
+    function getCategoryItems(cat) {
+      const customList = adminCustomDishes[cat.id] || [];
+      return [...cat.items, ...customList].map(getMergedDish);
+    }
+
+    // ==================== CUSTOM SVG FOOD ILLUSTRATIONS ====================
+    function getDishIllustrationSvg(item, artType) {
+      const label = item.nameFr.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      if (artType === "wok" || artType === "soup") {
+        return `
+          <svg viewBox="0 0 320 180" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="bgWok" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#062416"/>
+                <stop offset="100%" stop-color="#0F4A2F"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="180" fill="url(#bgWok)"/>
+            <circle cx="160" cy="92" r="64" fill="none" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.35"/>
+            <ellipse cx="160" cy="108" rx="68" ry="26" fill="#FAF6EE" stroke="#D4AF37" stroke-width="2"/>
+            <path d="M98 102 C115 76, 205 76, 222 102 Z" fill="#D97706"/>
+            <circle cx="145" cy="92" r="9" fill="#EF4444"/>
+            <circle cx="172" cy="90" r="8" fill="#10B981"/>
+            <circle cx="160" cy="84" r="7" fill="#FBBF24"/>
+            <path d="M125 68 Q130 56 125 46 M160 64 Q165 52 160 42 M192 68 Q197 56 192 46" stroke="#F3D98B" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.7"/>
+            <text x="160" y="162" text-anchor="middle" fill="#F3D98B" font-size="10" font-weight="700" letter-spacing="1.2">${label.slice(0, 28)}</text>
+          </svg>
+        `;
+      }
+      if (artType === "box" || artType === "boat" || artType === "bento") {
+        return `
+          <svg viewBox="0 0 320 180" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="bgBox" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#062416"/>
+                <stop offset="100%" stop-color="#0D3F28"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="180" fill="url(#bgBox)"/>
+            <rect x="64" y="42" width="192" height="96" rx="14" fill="#111827" stroke="#D4AF37" stroke-width="2"/>
+            <line x1="160" y1="42" x2="160" y2="138" stroke="#D4AF37" stroke-width="1.2" stroke-opacity="0.6"/>
+            <line x1="64" y1="90" x2="256" y2="90" stroke="#D4AF37" stroke-width="1.2" stroke-opacity="0.6"/>
+            <circle cx="95" cy="66" r="12" fill="#FAF6EE" stroke="#F97316" stroke-width="3"/>
+            <circle cx="128" cy="66" r="12" fill="#FAF6EE" stroke="#10B981" stroke-width="3"/>
+            <rect x="176" y="54" width="26" height="22" rx="6" fill="#F97316"/>
+            <rect x="212" y="54" width="26" height="22" rx="6" fill="#EF4444"/>
+            <circle cx="95" cy="114" r="12" fill="#FAF6EE" stroke="#FBBF24" stroke-width="3"/>
+            <circle cx="128" cy="114" r="12" fill="#FAF6EE" stroke="#EC4899" stroke-width="3"/>
+            <rect x="178" y="102" width="60" height="22" rx="6" fill="#D4AF37" fill-opacity="0.85"/>
+            <text x="160" y="164" text-anchor="middle" fill="#F3D98B" font-size="10" font-weight="700" letter-spacing="1.2">${label.slice(0, 28)}</text>
+          </svg>
+        `;
+      }
+      if (artType === "nigiri") {
+        return `
+          <svg viewBox="0 0 320 180" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="180" fill="#07291A"/>
+            <circle cx="160" cy="90" r="68" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.3" fill="none"/>
+            <rect x="78" y="88" width="68" height="28" rx="12" fill="#FAF6EE"/>
+            <path d="M74 90 C84 68, 138 68, 148 90 Z" fill="#F97316"/>
+            <path d="M88 76 L102 88 M106 74 L120 88 M124 76 L136 88" stroke="#FED7AA" stroke-width="1.8"/>
+            <rect x="174" y="88" width="68" height="28" rx="12" fill="#FAF6EE"/>
+            <path d="M170 90 C180 68, 234 68, 244 90 Z" fill="#DC2626"/>
+            <text x="160" y="162" text-anchor="middle" fill="#F3D98B" font-size="10" font-weight="700" letter-spacing="1.2">${label.slice(0, 28)}</text>
+          </svg>
+        `;
+      }
+      if (artType === "brochette") {
+        return `
+          <svg viewBox="0 0 320 180" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="180" fill="#07291A"/>
+            <rect x="72" y="54" width="176" height="72" rx="12" fill="#FAF6EE" stroke="#D4AF37" stroke-width="2"/>
+            <line x1="88" y1="76" x2="232" y2="76" stroke="#B45309" stroke-width="2.5"/>
+            <rect x="112" y="67" width="24" height="18" rx="5" fill="#92400E"/>
+            <rect x="144" y="67" width="24" height="18" rx="5" fill="#B45309"/>
+            <rect x="176" y="67" width="24" height="18" rx="5" fill="#92400E"/>
+            <line x1="88" y1="104" x2="232" y2="104" stroke="#B45309" stroke-width="2.5"/>
+            <rect x="112" y="95" width="24" height="18" rx="5" fill="#D97706"/>
+            <rect x="144" y="95" width="24" height="18" rx="5" fill="#B45309"/>
+            <rect x="176" y="95" width="24" height="18" rx="5" fill="#D97706"/>
+            <text x="160" y="162" text-anchor="middle" fill="#F3D98B" font-size="10" font-weight="700" letter-spacing="1.2">${label.slice(0, 28)}</text>
+          </svg>
+        `;
+      }
+      if (artType === "salad") {
+        return `
+          <svg viewBox="0 0 320 180" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="180" fill="#07291A"/>
+            <polygon points="160,36 234,90 160,142 86,90" fill="#FAF6EE" stroke="#D4AF37" stroke-width="2"/>
+            <circle cx="160" cy="88" r="32" fill="#16A34A"/>
+            <circle cx="148" cy="82" r="10" fill="#F97316"/>
+            <circle cx="174" cy="84" r="9" fill="#FBBF24"/>
+            <circle cx="160" cy="98" r="9" fill="#84CC16"/>
+            <text x="160" y="164" text-anchor="middle" fill="#F3D98B" font-size="10" font-weight="700" letter-spacing="1.2">${label.slice(0, 28)}</text>
+          </svg>
+        `;
+      }
+      if (artType === "drink") {
+        return `
+          <svg viewBox="0 0 320 180" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="180" fill="#07291A"/>
+            <circle cx="160" cy="88" r="56" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.35" fill="none"/>
+            <path d="M138 50 L182 50 L174 126 L146 126 Z" fill="#F59E0B" stroke="#FAF6EE" stroke-width="2"/>
+            <circle cx="182" cy="50" r="11" fill="#FBBF24"/>
+            <line x1="166" y1="34" x2="156" y2="85" stroke="#FAF6EE" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="160" y="162" text-anchor="middle" fill="#F3D98B" font-size="10" font-weight="700" letter-spacing="1.2">${label.slice(0, 28)}</text>
+          </svg>
+        `;
+      }
+      // Default: Premium Sushi Roll / Maki Cross-Section Art
+      return `
+        <svg viewBox="0 0 320 180" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="bgRoll" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#062416"/>
+              <stop offset="100%" stop-color="#0E442B"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#bgRoll)"/>
+          <circle cx="160" cy="88" r="64" stroke="#D4AF37" stroke-width="1" stroke-dasharray="3 5" fill="none" opacity="0.45"/>
+          <circle cx="122" cy="88" r="32" fill="#FAF6EE" stroke="#F97316" stroke-width="5"/>
+          <circle cx="116" cy="84" r="10" fill="#FB7185"/>
+          <circle cx="130" cy="92" r="9" fill="#84CC16"/>
+          <circle cx="198" cy="88" r="32" fill="#FAF6EE" stroke="#14532D" stroke-width="5"/>
+          <circle cx="192" cy="84" r="10" fill="#F97316"/>
+          <circle cx="205" cy="92" r="9" fill="#FACC15"/>
+          <text x="160" y="162" text-anchor="middle" fill="#F3D98B" font-size="10" font-weight="700" letter-spacing="1.2">${label.slice(0, 28)}</text>
+        </svg>
+      `;
+    }
+
+    function getDishMediaHtml(item, artType, heightClass) {
+      const customSrc = customDishPhotos[item.id];
+      if (customSrc) {
+        return `
+          <div class="relative ${heightClass} w-full bg-[#062416] overflow-hidden border-b border-[#D4AF37]/30">
+            <img src="${customSrc}" alt="${item.nameFr}" class="w-full h-full object-cover" />
+          </div>
+        `;
+      }
+      return `
+        <div class="relative ${heightClass} w-full bg-[#062416] overflow-hidden border-b border-[#D4AF37]/30">
+          ${getDishIllustrationSvg(item, artType)}
+        </div>
+      `;
+    }
+
+    // ==================== ADMIN LOGIN & DASHBOARD LOGIC ====================
+    function handleFooterAtClick() {
+      if (isAdminLoggedIn) {
+        openAdminDashboard();
+        return;
+      }
+      const emailInput = document.getElementById("adminEmailInput");
+      const passInput = document.getElementById("adminPasswordInput");
+      const errBox = document.getElementById("adminLoginError");
+      if (emailInput) emailInput.value = "";
+      if (passInput) passInput.value = "";
+      if (errBox) errBox.classList.add("hidden");
+
+      const modal = document.getElementById("adminLoginModal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        setTimeout(() => { if (emailInput) emailInput.focus(); }, 100);
+      }
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById("adminLoginModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function closeAdminLoginOnBackdrop(e) {
+      if (e.target && e.target.id === "adminLoginModal") closeAdminLoginModal();
+    }
+
+    function toggleAdminPwdVisibility() {
+      const pwdInput = document.getElementById("adminPasswordInput");
+      if (pwdInput) {
+        pwdInput.type = pwdInput.type === "password" ? "text" : "password";
+      }
+    }
+
+    function submitAdminLogin(event) {
+      event.preventDefault();
+      const emailVal = (document.getElementById("adminEmailInput").value || "").trim().toLowerCase();
+      const passVal = document.getElementById("adminPasswordInput").value || "";
+
+      const isEmailValid = ADMIN_VALID_IDENTIFIERS.some(valid => valid.toLowerCase() === emailVal);
+      const isPassValid = passVal === ADMIN_PASSWORD_SECRET;
+
+      if (isEmailValid && isPassValid) {
+        closeAdminLoginModal();
+        setAdminSessionUI(true);
+        try { sessionStorage.setItem("sdn_admin_auth_v4", "true"); } catch (e) {}
+        renderMenu();
+        openAdminDashboard();
+        showToast(currentLang === "ar" ? "مرحباً بك في لوحة التحكم 👑" : "Bienvenue dans le Dashboard Admin 👑");
+      } else {
+        document.getElementById("adminLoginError").classList.remove("hidden");
+      }
+    }
+
+    function setAdminSessionUI(loggedIn) {
+      isAdminLoggedIn = loggedIn;
+      const banner = document.getElementById("adminActiveBanner");
+      const headerBtn = document.getElementById("headerAdminOpenBtn");
+      if (loggedIn) {
+        if (banner) banner.classList.remove("hidden");
+        if (headerBtn) {
+          headerBtn.classList.remove("hidden");
+          headerBtn.classList.add("flex");
+        }
+      } else {
+        if (banner) banner.classList.add("hidden");
+        if (headerBtn) {
+          headerBtn.classList.add("hidden");
+          headerBtn.classList.remove("flex");
+        }
+      }
+    }
+
+    function logoutAdmin() {
+      setAdminSessionUI(false);
+      try { sessionStorage.removeItem("sdn_admin_auth_v4"); } catch (e) {}
+      closeAdminDashboard();
+      renderMenu();
+      showToast(currentLang === "ar" ? "تم تسجيل الخروج" : "Déconnecté de l'espace Admin");
+    }
+
+    function populateAdminCategorySelects() {
+      const filterSelect = document.getElementById("adminDashCategorySelect");
+      const newDishSelect = document.getElementById("newDishCatSelect");
+      if (!filterSelect || !newDishSelect) return;
+
+      const allOption = `<option value="all">${currentLang === "ar" ? "جميع الفئات (18)" : "Toutes les catégories (18)"}</option>`;
+      const catOptions = MENU_CATEGORIES.map(c => {
+        const label = currentLang === "ar" ? c.nameAr : c.nameFr;
+        return `<option value="${c.id}">${c.icon} ${label}</option>`;
+      }).join("");
+
+      filterSelect.innerHTML = allOption + catOptions;
+      newDishSelect.innerHTML = catOptions;
+    }
+
+    function openAdminDashboard() {
+      if (!isAdminLoggedIn) {
+        handleFooterAtClick();
+        return;
+      }
+      populateAdminCategorySelects();
+      renderAdminDashboardList();
+      const modal = document.getElementById("adminDashboardModal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeAdminDashboard() {
+      const modal = document.getElementById("adminDashboardModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function closeAdminDashboardOnBackdrop(e) {
+      if (e.target && e.target.id === "adminDashboardModal") closeAdminDashboard();
+    }
+
+    function openAddDishSection() {
+      document.getElementById("adminAddDishForm").classList.remove("hidden");
+    }
+
+    function closeAddDishSection() {
+      document.getElementById("adminAddDishForm").classList.add("hidden");
+    }
+
+    function createNewDish() {
+      const catId = document.getElementById("newDishCatSelect").value;
+      const nameFr = document.getElementById("newDishNameFr").value.trim();
+      const nameAr = document.getElementById("newDishNameAr").value.trim() || nameFr;
+      const price = parseFloat(document.getElementById("newDishPrice").value);
+      const pieces = document.getElementById("newDishPieces").value.trim() || "Portion";
+      const descFr = document.getElementById("newDishDescFr").value.trim() || "Préparé à la minute";
+
+      if (!nameFr || isNaN(price) || price < 0) {
+        showToast(currentLang === "ar" ? "يرجى إدخال الاسم والثمن" : "Veuillez saisir le nom et le prix");
+        return;
+      }
+
+      const newId = `custom-${Date.now()}`;
+      if (!adminCustomDishes[catId]) adminCustomDishes[catId] = [];
+      adminCustomDishes[catId].push({
+        id: newId,
+        nameFr,
+        nameAr,
+        descFr,
+        descAr: descFr,
+        piecesFr: pieces,
+        piecesAr: pieces,
+        price,
+        tags: [],
+        badgeFr: "Nouveau ✨",
+        badgeAr: "جديد ✨"
+      });
+
+      saveAdminCustomDishes();
+      document.getElementById("newDishNameFr").value = "";
+      document.getElementById("newDishNameAr").value = "";
+      document.getElementById("newDishPrice").value = "";
+      document.getElementById("newDishPieces").value = "";
+      document.getElementById("newDishDescFr").value = "";
+      closeAddDishSection();
+      renderMenu();
+      renderAdminDashboardList();
+      showToast(currentLang === "ar" ? "تمت إضافة الطبق الجديد ✓" : "Nouveau plat ajouté ✓");
+    }
+
+    function renderAdminDashboardList() {
+      const container = document.getElementById("adminDashboardList");
+      const searchVal = (document.getElementById("adminDashSearchInput").value || "").trim().toLowerCase();
+      const selectedCat = document.getElementById("adminDashCategorySelect").value || "all";
+
+      let totalDishes = 0;
+      let customPhotoCount = Object.keys(customDishPhotos).length;
+      let rowsHtml = [];
+
+      MENU_CATEGORIES.forEach(cat => {
+        if (selectedCat !== "all" && cat.id !== selectedCat) return;
+        const items = getCategoryItems(cat);
+
+        items.forEach(item => {
+          totalDishes++;
+          if (
+            searchVal &&
+            !item.nameFr.toLowerCase().includes(searchVal) &&
+            !item.nameAr.toLowerCase().includes(searchVal) &&
+            !item.descFr.toLowerCase().includes(searchVal)
+          ) {
+            return;
+          }
+
+          const hasPhoto = Boolean(customDishPhotos[item.id]);
+          const catTitle = currentLang === "ar" ? cat.nameAr : cat.nameFr;
+
+          rowsHtml.push(`
+            <div class="bg-[#FAF6EE] p-3.5 rounded-2xl border ${item.hidden ? 'border-rose-300 opacity-70' : 'border-[#D4AF37]/45'} flex flex-col sm:flex-row gap-3">
+              <div class="relative w-full sm:w-32 h-28 rounded-xl overflow-hidden bg-[#062416] border border-[#D4AF37]/50 shrink-0">
+                ${hasPhoto
+                  ? `<img src="${customDishPhotos[item.id]}" alt="${item.nameFr}" class="w-full h-full object-cover" />`
+                  : getDishIllustrationSvg(item, cat.artType)
+                }
+                <div class="absolute bottom-1.5 inset-x-1.5 flex gap-1">
+                  <button
+                    type="button"
+                    onclick="triggerPhotoUpload('${item.id}')"
+                    class="flex-1 py-1 px-2 rounded-lg gold-btn-gradient text-[#062416] text-[10px] font-extrabold shadow text-center">
+                    📸 ${hasPhoto ? "Changer" : "Photo"}
+                  </button>
+                  ${hasPhoto ? `
+                    <button
+                      type="button"
+                      onclick="removeCustomDishPhoto('${item.id}')"
+                      class="py-1 px-2 rounded-lg bg-rose-600 text-white text-[10px] font-extrabold shadow">
+                      ✕
+                    </button>
+                  ` : ""}
+                </div>
+              </div>
+
+              <div class="flex-1 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#0A3622]/10 text-[#0A3622]">${cat.icon} ${catTitle}</span>
+                  <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#111827] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      ${!item.hidden ? "checked" : ""}
+                      onchange="updateDishOverrideField('${item.id}', 'hidden', !this.checked)"
+                      class="accent-[#0A3622] w-4 h-4 rounded"
+                    />
+                    <span>${item.hidden ? (currentLang === "ar" ? "مخفي (غير متوفر)" : "Masqué (Rupture)") : (currentLang === "ar" ? "متوفر في القائمة" : "Visible au menu")}</span>
+                  </label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-gray-500">Nom (FR)</label>
+                    <input
+                      type="text"
+                      value="${item.nameFr.replace(/"/g, '&quot;')}"
+                      onchange="updateDishOverrideField('${item.id}', 'nameFr', this.value)"
+                      class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#D4AF37]/45 text-xs font-bold text-[#111827]"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-gray-500">الاسم (AR)</label>
+                    <input
+                      type="text"
+                      dir="rtl"
+                      value="${item.nameAr.replace(/"/g, '&quot;')}"
+                      onchange="updateDishOverrideField('${item.id}', 'nameAr', this.value)"
+                      class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#D4AF37]/45 text-xs font-bold text-[#111827]"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-[#0A3622]">Prix (DH)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      value="${item.price}"
+                      onchange="updateDishOverrideField('${item.id}', 'price', parseFloat(this.value) || 0)"
+                      class="w-full px-2.5 py-1.5 rounded-lg bg-white border-2 border-[#D4AF37] text-xs font-extrabold text-[#0A3622]"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-gray-500">Description / Ingrédients (FR)</label>
+                    <input
+                      type="text"
+                      value="${item.descFr.replace(/"/g, '&quot;')}"
+                      onchange="updateDishOverrideField('${item.id}', 'descFr', this.value)"
+                      class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#D4AF37]/45 text-xs text-[#111827]"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-gray-500">الوصف / المكونات (AR)</label>
+                    <input
+                      type="text"
+                      dir="rtl"
+                      value="${item.descAr.replace(/"/g, '&quot;')}"
+                      onchange="updateDishOverrideField('${item.id}', 'descAr', this.value)"
+                      class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#D4AF37]/45 text-xs text-[#111827]"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          `);
+        });
+      });
+
+      document.getElementById("adminStatsSummary").textContent =
+        currentLang === "ar"
+          ? `${totalDishes} طبق • ${customPhotoCount} صورة مخصصة محفوظة`
+          : `${totalDishes} plats • ${customPhotoCount} photo(s) personnalisée(s) enregistrée(s)`;
+
+      container.innerHTML = rowsHtml.length > 0
+        ? rowsHtml.join("")
+        : `<div class="text-center py-10 text-xs text-gray-500">Aucun plat trouvé pour cette recherche.</div>`;
+    }
+
+    function updateDishOverrideField(dishId, field, value) {
+      if (!adminDishOverrides[dishId]) adminDishOverrides[dishId] = {};
+      adminDishOverrides[dishId][field] = value;
+      saveAdminOverrides();
+      renderMenu();
+      showToast(currentLang === "ar" ? "تم حفظ التعديل ✓" : "Modification enregistrée ✓");
+    }
+
+    function resetAllAdminOverrides() {
+      adminDishOverrides = {};
+      adminCustomDishes = {};
+      saveAdminOverrides();
+      saveAdminCustomDishes();
+      renderMenu();
+      renderAdminDashboardList();
+      showToast(currentLang === "ar" ? "تمت استعادة القائمة الأصلية" : "Menu par défaut restauré");
+    }
+
+    function triggerPhotoUpload(dishId) {
+      pendingPhotoDishId = dishId;
+      const input = document.getElementById("dishPhotoFileInput");
+      if (input) {
+        input.value = "";
+        input.click();
+      }
+    }
+
+    function handlePhotoSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !pendingPhotoDishId) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxDim = 640;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxDim) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else if (h > maxDim) {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+
+          customDishPhotos[pendingPhotoDishId] = compressedDataUrl;
+          saveCustomPhotos();
+          renderMenu();
+          if (isAdminLoggedIn) renderAdminDashboardList();
+          if (selectedDish && selectedDish.id === pendingPhotoDishId) {
+            openDishModal(pendingPhotoDishId);
+          }
+          showToast(currentLang === "ar" ? "تم حفظ صورة الطبق بنجاح ✓" : "Photo enregistrée avec succès ✓");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeCustomDishPhoto(dishId) {
+      delete customDishPhotos[dishId];
+      saveCustomPhotos();
+      renderMenu();
+      if (isAdminLoggedIn) renderAdminDashboardList();
+      if (selectedDish && selectedDish.id === dishId) {
+        openDishModal(dishId);
+      }
+      showToast(currentLang === "ar" ? "تم حذف الصورة" : "Photo supprimée");
+    }
+
+    // ==================== LANGUAGE SWITCHER ====================
+    function setLanguage(lang) {
+      currentLang = lang;
+      const htmlEl = document.documentElement;
+      htmlEl.setAttribute("lang", lang);
+      htmlEl.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+
+      const frBtn = document.getElementById("langFrBtn");
+      const arBtn = document.getElementById("langArBtn");
+      if (lang === "fr") {
+        frBtn.className = "px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-[#D4AF37] text-[#062416]";
+        arBtn.className = "px-2.5 py-1 rounded-full text-xs font-extrabold transition text-[#FAF6EE]/80 hover:text-white";
+      } else {
+        arBtn.className = "px-2.5 py-1 rounded-full text-xs font-extrabold transition bg-[#D4AF37] text-[#062416]";
+        frBtn.className = "px-2.5 py-1 rounded-full text-xs font-extrabold transition text-[#FAF6EE]/80 hover:text-white";
+      }
+
+      document.querySelectorAll("[data-fr]").forEach(el => {
+        el.textContent = lang === "ar" ? el.getAttribute("data-ar") : el.getAttribute("data-fr");
+      });
+
+      document.querySelectorAll("[data-placeholder-fr]").forEach(input => {
+        input.placeholder = lang === "ar"
+          ? input.getAttribute("data-placeholder-ar")
+          : input.getAttribute("data-placeholder-fr");
+      });
+
+      updateVitrineButtonLabel();
+      renderCategoryNav();
+      renderMenu();
+      updateCartUI();
+    }
+
+    // ==================== VITRINE / QR SHOWCASE MODE ====================
+    function toggleVitrineMode() {
+      isVitrineMode = !isVitrineMode;
+      const cartBar = document.getElementById("floatingCartBar");
+      if (isVitrineMode) {
+        cartBar.classList.add("translate-y-28", "opacity-0", "pointer-events-none");
+      } else {
+        cartBar.classList.remove("translate-y-28", "opacity-0", "pointer-events-none");
+      }
+      updateVitrineButtonLabel();
+      renderMenu();
+    }
+
+    function updateVitrineButtonLabel() {
+      const icon = document.getElementById("vitrineIcon");
+      const label = document.getElementById("vitrineLabel");
+      if (isVitrineMode) {
+        icon.textContent = "📖";
+        label.textContent = currentLang === "ar" ? "وضع العرض QR" : "Mode Vitrine QR";
+      } else {
+        icon.textContent = "🛍️";
+        label.textContent = currentLang === "ar" ? "وضع الطلب" : "Mode Commande";
+      }
+    }
+
+    // ==================== SEARCH & TAG FILTERS ====================
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove("hidden");
+        clearBtn.classList.add("flex");
+      } else {
+        clearBtn.classList.add("hidden");
+        clearBtn.classList.remove("flex");
+      }
+      renderMenu();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("searchInput");
+      input.value = "";
+      handleSearch("");
+    }
+
+    function setTagFilter(tag) {
+      activeTagFilter = tag;
+      document.querySelectorAll(".tag-filter-btn").forEach(btn => {
+        if (btn.getAttribute("data-tag") === tag) {
+          btn.className = "tag-filter-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition bg-[#0A3622] text-[#F3D98B] border border-[#0A3622]";
+        } else {
+          btn.className = "tag-filter-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-white text-[#111827] border border-[#D4AF37]/45 hover:border-[#D4AF37]";
+        }
+      });
+      renderMenu();
+    }
+
+    // ==================== CATEGORY NAVIGATION ====================
+    function renderCategoryNav() {
+      const nav = document.getElementById("categoryNav");
+      nav.innerHTML = MENU_CATEGORIES.map(cat => {
+        const isActive = cat.id === activeCategoryId;
+        const label = currentLang === "ar" ? cat.nameAr : cat.nameFr;
+        return `
+          <button
+            type="button"
+            onclick="scrollToCategory('${cat.id}')"
+            data-cat-pill="${cat.id}"
+            class="shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all border ${
+              isActive
+                ? "bg-[#0A3622] text-[#F3D98B] border-[#D4AF37] shadow-md"
+                : "bg-white/95 text-[#111827] border-[#D4AF37]/35 hover:border-[#D4AF37]"
+            }">
+            <span>${cat.icon}</span>
+            <span>${label}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function scrollToCategory(catId) {
+      activeCategoryId = catId;
+      highlightCategoryPill(catId);
+      const section = document.getElementById(`sec-${catId}`);
+      if (section) {
+        const yOffset = -126;
+        const y = section.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+    }
+
+    function highlightCategoryPill(catId) {
+      activeCategoryId = catId;
+      document.querySelectorAll("[data-cat-pill]").forEach(btn => {
+        const isMatch = btn.getAttribute("data-cat-pill") === catId;
+        btn.className = `shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all border ${
+          isMatch
+            ? "bg-[#0A3622] text-[#F3D98B] border-[#D4AF37] shadow-md"
+            : "bg-white/95 text-[#111827] border-[#D4AF37]/35 hover:border-[#D4AF37]"
+        }`;
+        if (isMatch) {
+          btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+      });
+    }
+
+    function setupScrollObserver() {
+      window.addEventListener("scroll", () => {
+        const sections = document.querySelectorAll(".menu-category-section");
+        let current = activeCategoryId;
+        sections.forEach(sec => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= 170) {
+            current = sec.getAttribute("data-cat-id");
+          }
+        });
+        if (current && current !== activeCategoryId) {
+          highlightCategoryPill(current);
+        }
+      }, { passive: true });
+    }
+
+    // ==================== RENDER MENU CARDS ====================
+    function renderMenu() {
+      const container = document.getElementById("menuContainer");
+      let totalVisibleItems = 0;
+
+      const sectionsHtml = MENU_CATEGORIES.map(cat => {
+        const categoryItems = getCategoryItems(cat);
+        const filteredItems = categoryItems.filter(item => {
+          if (item.hidden && !isAdminLoggedIn) return false;
+          const matchesTag = activeTagFilter === "all" || (item.tags && item.tags.includes(activeTagFilter));
+          const q = searchQuery;
+          const matchesSearch =
+            !q ||
+            item.nameFr.toLowerCase().includes(q) ||
+            item.nameAr.toLowerCase().includes(q) ||
+            item.descFr.toLowerCase().includes(q) ||
+            item.descAr.toLowerCase().includes(q) ||
+            cat.nameFr.toLowerCase().includes(q) ||
+            cat.nameAr.toLowerCase().includes(q);
+          return matchesTag && matchesSearch;
+        });
+
+        if (filteredItems.length === 0) return "";
+        totalVisibleItems += filteredItems.length;
+
+        const catTitle = currentLang === "ar" ? cat.nameAr : cat.nameFr;
+        const catSub = currentLang === "ar" ? cat.subtitleAr : cat.subtitleFr;
+
+        const cardsHtml = filteredItems.map(item => {
+          const name = currentLang === "ar" ? item.nameAr : item.nameFr;
+          const desc = currentLang === "ar" ? item.descAr : item.descFr;
+          const pieces = currentLang === "ar" ? item.piecesAr : item.piecesFr;
+          const badge = currentLang === "ar" ? item.badgeAr : item.badgeFr;
+          const inCartQty = getItemCountInCart(item.id);
+          const hasPhoto = Boolean(customDishPhotos[item.id]);
+
+          return `
+            <article
+              onclick="openDishModal('${item.id}')"
+              class="dish-card group relative bg-[#FFFDF9] rounded-2xl overflow-hidden border ${item.hidden ? 'border-rose-400 opacity-65' : 'border-[#D4AF37]/45 hover:border-[#D4AF37]'} shadow-[0_4px_18px_rgba(10,54,34,0.06)] hover:shadow-[0_10px_28px_rgba(10,54,34,0.14)] flex flex-col justify-between cursor-pointer">
+
+              <div class="relative">
+                ${getDishMediaHtml(item, cat.artType, "h-36 sm:h-40")}
+
+                <div class="absolute top-2.5 inset-x-2.5 flex items-center justify-between gap-1.5 pointer-events-none">
+                  <div class="flex items-center gap-1 flex-wrap">
+                    ${badge ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#062416]/90 text-[#F3D98B] border border-[#D4AF37]/60 backdrop-blur-xs shadow">${badge}</span>` : ""}
+                    ${item.hidden ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-700 text-white shadow">Masqué</span>` : ""}
+                  </div>
+                  ${pieces ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-[#FAF6EE]/95 text-[#0A3622] border border-[#D4AF37]/50 shadow">${pieces}</span>` : ""}
+                </div>
+
+                ${isAdminLoggedIn ? `
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); triggerPhotoUpload('${item.id}')"
+                    class="absolute bottom-2 start-2.5 px-2.5 py-1 rounded-xl bg-[#062416]/90 hover:bg-[#062416] text-[#F3D98B] border border-[#D4AF37] text-[10px] font-extrabold shadow-lg flex items-center gap-1">
+                    <span>📸</span>
+                    <span>${hasPhoto ? (currentLang === "ar" ? "تغيير" : "Photo") : (currentLang === "ar" ? "+ صورة" : "+ Photo")}</span>
+                  </button>
+                ` : ""}
+
+                ${inCartQty > 0 && !isVitrineMode ? `
+                  <span class="absolute bottom-2 end-2.5 px-2.5 py-0.5 rounded-full bg-[#D4AF37] text-[#062416] text-xs font-extrabold shadow-md border border-[#062416]/20">
+                    ${inCartQty} ×
+                  </span>
+                ` : ""}
+              </div>
+
+              <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="text-base font-extrabold text-[#111827] group-hover:text-[#0A3622] transition-colors">
+                    ${name}
+                  </h3>
+                  <p class="mt-1 text-xs text-[#111827]/70 leading-relaxed line-clamp-2">
+                    ${desc}
+                  </p>
+                </div>
+
+                <div class="mt-3.5 pt-2.5 border-t border-[#D4AF37]/25 flex items-center justify-between">
+                  <div class="flex items-baseline gap-1">
+                    <span class="text-lg font-extrabold text-[#0A3622]">${item.price}</span>
+                    <span class="text-xs font-bold text-[#B48E24]">DH</span>
+                  </div>
+
+                  ${!isVitrineMode ? `
+                    <button
+                      type="button"
+                      onclick="event.stopPropagation(); quickAddToCart('${item.id}')"
+                      class="px-3.5 py-2 rounded-xl gold-btn-gradient text-[#062416] text-xs font-extrabold shadow-sm hover:brightness-105 active:scale-95 transition flex items-center gap-1">
+                      <span>+</span>
+                      <span>${currentLang === "ar" ? "أضف" : "Ajouter"}</span>
+                    </button>
+                  ` : `
+                    <span class="text-[11px] font-semibold text-[#0A3622]/70">
+                      ${currentLang === "ar" ? "التفاصيل ←" : "Détails →"}
+                    </span>
+                  `}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <section id="sec-${cat.id}" data-cat-id="${cat.id}" class="menu-category-section scroll-mt-32">
+            <div class="flex items-end justify-between gap-2 mb-4 pb-2 border-b-2 border-[#D4AF37]/45">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xl sm:text-2xl">${cat.icon}</span>
+                  <h2 class="font-luxury text-lg sm:text-2xl font-extrabold text-[#0A3622] tracking-wide">
+                    ${catTitle}
+                  </h2>
+                </div>
+                <p class="text-xs text-[#111827]/65 mt-0.5">${catSub}</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#0A3622]/10 text-[#0A3622] shrink-0">
+                ${filteredItems.length} ${currentLang === "ar" ? "أطباق" : "plats"}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      if (totalVisibleItems === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 px-4 bg-white/85 rounded-3xl border border-[#D4AF37]/45">
+            <div class="text-4xl mb-3">🍣</div>
+            <h3 class="font-luxury text-lg font-bold text-[#0A3622]">
+              ${currentLang === "ar" ? "لم يتم العثور على أي طبق" : "Aucun plat trouvé"}
+            </h3>
+            <p class="text-xs text-[#111827]/65 mt-1">
+              ${currentLang === "ar" ? "جرب البحث بكلمة أخرى أو اختر الكل" : "Essayez un autre mot-clé ou réinitialisez les filtres."}
+            </p>
+            <button type="button" onclick="clearSearch(); setTagFilter('all');" class="mt-4 px-4 py-2 rounded-xl bg-[#0A3622] text-[#F3D98B] text-xs font-bold">
+              ${currentLang === "ar" ? "عرض كل المنيو" : "Afficher tout le menu"}
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = sectionsHtml;
+      }
+    }
+
+    function findDishById(dishId) {
+      for (const cat of MENU_CATEGORIES) {
+        const mergedItems = getCategoryItems(cat);
+        const found = mergedItems.find(i => i.id === dishId);
+        if (found) return { dish: found, category: cat };
+      }
+      return null;
+    }
+
+    function getItemCountInCart(dishId) {
+      return cart.filter(c => c.id === dishId).reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    // ==================== DISH DETAIL MODAL ====================
+    function openDishModal(dishId) {
+      const result = findDishById(dishId);
+      if (!result) return;
+      selectedDish = result.dish;
+      modalQty = 1;
+
+      const name = currentLang === "ar" ? selectedDish.nameAr : selectedDish.nameFr;
+      const catName = currentLang === "ar" ? result.category.nameAr : result.category.nameFr;
+      const desc = currentLang === "ar" ? selectedDish.descAr : selectedDish.descFr;
+      const pieces = currentLang === "ar" ? selectedDish.piecesAr : selectedDish.piecesFr;
+      const badge = currentLang === "ar" ? selectedDish.badgeAr : selectedDish.badgeFr;
+
+      const imgContainer = document.getElementById("modalImageContainer");
+      imgContainer.innerHTML = `
+        ${getDishMediaHtml(selectedDish, result.category.artType, "h-full")}
+        <button type="button" onclick="closeDishModal()" class="absolute top-3 end-3 w-9 h-9 rounded-full bg-[#062416]/85 hover:bg-[#062416] text-[#FAF6EE] border border-[#D4AF37]/60 flex items-center justify-center text-sm font-bold shadow-lg">
+          ✕
+        </button>
+      `;
+
+      document.getElementById("modalDishName").textContent = name;
+      document.getElementById("modalDishCategory").textContent = `${result.category.icon} ${catName}`;
+      document.getElementById("modalUnitPrice").textContent = `${selectedDish.price} DH`;
+      document.getElementById("modalDishDesc").textContent = desc;
+      document.getElementById("modalDishPieces").textContent = pieces || "Portion";
+      document.getElementById("modalDishNote").value = "";
+      document.getElementById("modalDishQty").textContent = "1";
+
+      const badgesContainer = document.getElementById("modalDishBadges");
+      badgesContainer.innerHTML = badge
+        ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0A3622] text-[#F3D98B] border border-[#D4AF37]/50">${badge}</span>`
+        : "";
+
+      const adminBar = document.getElementById("modalPhotoAdminBar");
+      const removeBtn = document.getElementById("removeCustomPhotoBtn");
+      if (isAdminLoggedIn) {
+        adminBar.classList.remove("hidden");
+        document.getElementById("modalAdminPriceInput").value = selectedDish.price;
+        document.getElementById("modalAdminDescInput").value = currentLang === "ar" ? selectedDish.descAr : selectedDish.descFr;
+        if (customDishPhotos[selectedDish.id]) {
+          removeBtn.classList.remove("hidden");
+        } else {
+          removeBtn.classList.add("hidden");
+        }
+      } else {
+        adminBar.classList.add("hidden");
+      }
+
+      const noteSection = document.getElementById("modalCustomNoteSection");
+      const orderFooter = document.getElementById("modalOrderFooter");
+      if (isVitrineMode) {
+        noteSection.classList.add("hidden");
+        orderFooter.classList.add("hidden");
+      } else {
+        noteSection.classList.remove("hidden");
+        orderFooter.classList.remove("hidden");
+        updateModalPrice();
+      }
+
+      const modal = document.getElementById("dishModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeDishModal() {
+      const modal = document.getElementById("dishModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      selectedDish = null;
+    }
+
+    function saveModalQuickAdminEdit() {
+      if (!selectedDish || !isAdminLoggedIn) return;
+      const newPrice = parseFloat(document.getElementById("modalAdminPriceInput").value);
+      const newDesc = document.getElementById("modalAdminDescInput").value.trim();
+      if (!isNaN(newPrice) && newPrice >= 0) {
+        updateDishOverrideField(selectedDish.id, "price", newPrice);
+      }
+      if (newDesc) {
+        updateDishOverrideField(selectedDish.id, currentLang === "ar" ? "descAr" : "descFr", newDesc);
+      }
+      openDishModal(selectedDish.id);
+    }
+
+    function closeDishModalOnBackdrop(e) {
+      if (e.target && e.target.id === "dishModal") closeDishModal();
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById("modalDishQty").textContent = String(modalQty);
+      updateModalPrice();
+    }
+
+    function updateModalPrice() {
+      if (!selectedDish) return;
+      document.getElementById("modalTotalBtnPrice").textContent = `${selectedDish.price * modalQty} DH`;
+    }
+
+    function appendDishNote(text) {
+      const input = document.getElementById("modalDishNote");
+      const current = input.value.trim();
+      if (!current) {
+        input.value = text;
+      } else if (!current.includes(text)) {
+        input.value = `${current}, ${text}`;
+      }
+    }
+
+    function confirmAddDishFromModal() {
+      if (!selectedDish) return;
+      const note = document.getElementById("modalDishNote").value.trim();
+      addItemToCart(selectedDish, modalQty, note);
+      closeDishModal();
+    }
+
+    // ==================== CART MANAGEMENT ====================
+    function quickAddToCart(dishId) {
+      const result = findDishById(dishId);
+      if (!result) return;
+      addItemToCart(result.dish, 1, "");
+    }
+
+    function addItemToCart(dish, qty, note) {
+      const key = `${dish.id}::${note}`;
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({
+          key,
+          id: dish.id,
+          nameFr: dish.nameFr,
+          nameAr: dish.nameAr,
+          price: dish.price,
+          qty,
+          note
+        });
+      }
+      saveCart();
+      renderMenu();
+      updateCartUI();
+      showToast(currentLang === "ar" ? `تمت إضافة ${dish.nameAr}` : `${dish.nameFr} ajouté au panier`);
+    }
+
+    function updateCartItemQty(key, delta) {
+      const idx = cart.findIndex(item => item.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+      renderMenu();
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      renderMenu();
+      updateCartUI();
+    }
+
+    function getSubtotal() {
+      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function getDeliveryFee() {
+      if (orderMode !== "livraison" || cart.length === 0) return 0;
+      return deliveryZone === "environs" ? 30 : 10;
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = getSubtotal();
+      const fee = getDeliveryFee();
+      const grandTotal = subtotal + fee;
+
+      document.getElementById("cartBadgeCount").textContent = String(totalItems);
+      document.getElementById("cartBarTotal").textContent = `${grandTotal} DH`;
+      const subEl = document.getElementById("cartBarSubtitle");
+      if (totalItems === 0) {
+        subEl.textContent = currentLang === "ar" ? "اختر أطباقك من القائمة" : "Sélectionnez vos plats dans le menu";
+      } else {
+        subEl.textContent = currentLang === "ar"
+          ? `${totalItems} طبق • اضغط لإتمام الطلب`
+          : `${totalItems} article${totalItems > 1 ? "s" : ""} • Appuyez pour commander`;
+      }
+
+      const listEl = document.getElementById("cartItemsList");
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-8 px-4 bg-[#FAF6EE] rounded-2xl border border-dashed border-[#D4AF37]/50">
+            <div class="text-3xl mb-2">🍱</div>
+            <p class="text-sm font-bold text-[#0A3622]">
+              ${currentLang === "ar" ? "سلتك فارغة حالياً" : "Votre panier est vide"}
+            </p>
+            <p class="text-xs text-[#111827]/65 mt-1">
+              ${currentLang === "ar" ? "أضف أطباقك المفضلة لبدء الطلب عبر واتساب" : "Ajoutez vos plats préférés pour préparer votre commande"}
+            </p>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = cart.map(item => {
+          const itemName = currentLang === "ar" ? item.nameAr : item.nameFr;
+          const safeKey = item.key.replace(/'/g, "\\'");
+          return `
+            <div class="bg-[#FAF6EE] p-3 rounded-2xl border border-[#D4AF37]/35 flex items-center justify-between gap-2.5">
+              <div class="min-w-0 flex-1">
+                <div class="text-xs sm:text-sm font-extrabold text-[#111827] truncate">${itemName}</div>
+                ${item.note ? `<div class="text-[11px] text-[#B48E24] font-semibold mt-0.5">📝 ${item.note}</div>` : ""}
+                <div class="text-xs font-bold text-[#0A3622] mt-0.5">${item.price * item.qty} DH <span class="text-[10px] font-normal text-gray-500">(${item.price} DH/u)</span></div>
+              </div>
+
+              <div class="flex items-center bg-white border border-[#D4AF37]/50 rounded-xl p-0.5 shrink-0">
+                <button type="button" onclick="updateCartItemQty('${safeKey}', -1)" class="w-7 h-7 rounded-lg text-xs font-extrabold text-[#0A3622] hover:bg-gray-100">−</button>
+                <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+                <button type="button" onclick="updateCartItemQty('${safeKey}', 1)" class="w-7 h-7 rounded-lg text-xs font-extrabold bg-[#0A3622] text-[#F3D98B]">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("drawerSubtotal").textContent = `${subtotal} DH`;
+      const delivRow = document.getElementById("drawerDeliveryRow");
+      if (orderMode === "livraison" && cart.length > 0) {
+        delivRow.classList.remove("hidden");
+        delivRow.classList.add("flex");
+        document.getElementById("drawerDeliveryFee").textContent = `${fee} DH`;
+      } else {
+        delivRow.classList.add("hidden");
+        delivRow.classList.remove("flex");
+      }
+      document.getElementById("drawerGrandTotal").textContent = `${grandTotal} DH`;
+    }
+
+    // ==================== CART DRAWER CONTROLS ====================
+    function openCartDrawer() {
+      updateCartUI();
+      const drawer = document.getElementById("cartDrawer");
+      drawer.classList.remove("hidden");
+      drawer.classList.add("flex");
+    }
+
+    function closeCartDrawer() {
+      const drawer = document.getElementById("cartDrawer");
+      drawer.classList.add("hidden");
+      drawer.classList.remove("flex");
+    }
+
+    function closeCartOnBackdrop(e) {
+      if (e.target && e.target.id === "cartDrawer") closeCartDrawer();
+    }
+
+    function setSoySauce(sauce) {
+      soySauceChoice = sauce;
+      document.querySelectorAll(".sauce-btn").forEach(btn => {
+        if (btn.getAttribute("data-sauce") === sauce) {
+          btn.className = "sauce-btn py-1.5 px-2 rounded-xl text-xs font-bold border transition bg-[#0A3622] text-[#F3D98B] border-[#0A3622]";
+        } else {
+          btn.className = "sauce-btn py-1.5 px-2 rounded-xl text-xs font-semibold border transition bg-white text-[#111827] border-[#D4AF37]/40";
+        }
+      });
+    }
+
+    function changeChopsticks(delta) {
+      chopsticksCount = Math.max(0, Math.min(25, chopsticksCount + delta));
+      document.getElementById("chopsticksCount").textContent = String(chopsticksCount);
+    }
+
+    function setOrderMode(mode) {
+      orderMode = mode;
+      const empBtn = document.getElementById("modeEmporterBtn");
+      const livBtn = document.getElementById("modeLivraisonBtn");
+      const delivFields = document.getElementById("deliveryFields");
+
+      if (mode === "emporter") {
+        empBtn.className = "py-2.5 px-3 rounded-xl text-xs font-extrabold border-2 transition flex items-center justify-center gap-1.5 bg-[#0A3622] text-[#F3D98B] border-[#0A3622]";
+        livBtn.className = "py-2.5 px-3 rounded-xl text-xs font-bold border-2 transition flex items-center justify-center gap-1.5 bg-white text-[#111827] border-[#D4AF37]/40";
+        delivFields.classList.add("hidden");
+      } else {
+        livBtn.className = "py-2.5 px-3 rounded-xl text-xs font-extrabold border-2 transition flex items-center justify-center gap-1.5 bg-[#0A3622] text-[#F3D98B] border-[#0A3622]";
+        empBtn.className = "py-2.5 px-3 rounded-xl text-xs font-bold border-2 transition flex items-center justify-center gap-1.5 bg-white text-[#111827] border-[#D4AF37]/40";
+        delivFields.classList.remove("hidden");
+      }
+      updateCartUI();
+    }
+
+    function setDeliveryZone(zone) {
+      deliveryZone = zone;
+      const nadorBtn = document.getElementById("zoneNadorBtn");
+      const envBtn = document.getElementById("zoneEnvironsBtn");
+      if (zone === "nador") {
+        nadorBtn.className = "p-2.5 rounded-xl border-2 text-start transition bg-[#0A3622]/10 border-[#0A3622]";
+        envBtn.className = "p-2.5 rounded-xl border-2 text-start transition bg-white border-[#D4AF37]/40";
+      } else {
+        envBtn.className = "p-2.5 rounded-xl border-2 text-start transition bg-[#0A3622]/10 border-[#0A3622]";
+        nadorBtn.className = "p-2.5 rounded-xl border-2 text-start transition bg-white border-[#D4AF37]/40";
+      }
+      updateCartUI();
+    }
+
+    // ==================== WHATSAPP ORDER EXPORT ====================
+    function sendOrderViaWhatsApp() {
+      if (cart.length === 0) {
+        showToast(currentLang === "ar" ? "أضف طبقاً واحداً على الأقل" : "Veuillez ajouter au moins un plat");
+        return;
+      }
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const address = document.getElementById("deliveryAddress").value.trim();
+
+      if (orderMode === "livraison" && !address) {
+        showToast(currentLang === "ar" ? "يرجى إدخال عنوان التوصيل" : "Veuillez indiquer votre adresse de livraison");
+        document.getElementById("deliveryAddress").focus();
+        return;
+      }
+
+      const hasWasabi = document.getElementById("optWasabi").checked;
+      const hasGinger = document.getElementById("optGinger").checked;
+      const subtotal = getSubtotal();
+      const fee = getDeliveryFee();
+      const total = subtotal + fee;
+
+      let lines = [];
+      lines.push("🍣 *NOUVELLE COMMANDE — SUSHIDÉLICENADOR*");
+      lines.push("────────────────────");
+      lines.push(`📌 *Mode :* ${orderMode === "livraison" ? "🛵 Livraison" : "🛍️ Emporter (Sur place)"}`);
+      if (name) lines.push(`👤 *Client :* ${name}`);
+      if (phone) lines.push(`📞 *Tél :* ${phone}`);
+      if (orderMode === "livraison") {
+        const zoneLabel = deliveryZone === "environs" ? "Environs de Nador (+30 DH)" : "Nador Ville (+10 DH)";
+        lines.push(`🗺️ *Zone :* ${zoneLabel}`);
+        lines.push(`📍 *Adresse :* ${address}`);
+      }
+      lines.push("────────────────────");
+      lines.push("🧾 *DÉTAIL DE LA COMMANDE :*");
+
+      cart.forEach(item => {
+        lines.push(`• ${item.qty}x *${item.nameFr}* — ${item.price * item.qty} DH`);
+        if (item.note) {
+          lines.push(`   ↳ _Note : ${item.note}_`);
+        }
+      });
+
+      lines.push("────────────────────");
+      lines.push("🥢 *Accompagnements :*");
+      lines.push(`• Sauce Soja : ${soySauceChoice}`);
+      lines.push(`• Wasabi : ${hasWasabi ? "Oui" : "Non"} | Gingembre : ${hasGinger ? "Oui" : "Non"}`);
+      lines.push(`• Baguettes : ${chopsticksCount}`);
+      lines.push("────────────────────");
+      lines.push(`Sous-total : ${subtotal} DH`);
+      if (orderMode === "livraison") {
+        lines.push(`Livraison : ${fee} DH`);
+      }
+      lines.push(`💰 *TOTAL À PAYER : ${total} DH*`);
+      lines.push("────────────────────");
+      lines.push("Merci ! 🙏");
+
+      const message = encodeURIComponent(lines.join("\n"));
+      const waUrl = `https://wa.me/${RESTAURANT_WHATSAPP}?text=${message}`;
+      window.open(waUrl, "_blank");
+    }
+
+    function contactDirectWhatsApp() {
+      const msg = encodeURIComponent("Bonjour SushiDéliceNador 🍣, j'aimerais avoir une information concernant votre menu.");
+      window.open(`https://wa.me/${RESTAURANT_WHATSAPP}?text=${msg}`, "_blank");
+    }
+
+    // ==================== TOAST HELPER ====================
+    let toastTimeout = null;
+    function showToast(text) {
+      const banner = document.getElementById("toastBanner");
+      document.getElementById("toastText").textContent = text;
+      banner.classList.remove("hidden");
+      banner.classList.add("flex");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add("hidden");
+        banner.classList.remove("flex");
+      }, 2200);
+    }
+  </script>
+</body>
+</html>
